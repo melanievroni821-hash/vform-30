@@ -1,9 +1,19 @@
-# VFORM 2.3.1 · 30 天增肌训练
+# VFORM 3.0.0 · 30 天增肌训练
 
 手机优先的三分化训练日志。练三休一，依次训练肩和核心、背和二头、胸和三头，隔轮加腿。共 23 次力量训练、7 天恢复。
 
+## 动作教学
+
+- 每日动作清单点「看示范」，或在「训练指南」里查找动作。共 23 项动作、21 段不同的真人实拍、23 项三维演示和 23 项离线轨迹。无靠背推肩、坐姿面拉、反向蝴蝶机、绳索侧平举和哑铃罗马尼亚硬拉各有两个三维视角。
+- 遇到「实拍参考」，先读画面下的姿势差别。比如坐姿面拉用站姿实拍对照肘腕，完整坐姿见三维。两种推肩共用一条坐姿杠铃实拍作参考。死虫式使用三维和轨迹。动作范围以无痛、可控为前提。
+- 进度条可以拖动，两侧按钮逐帧查看，速度有正常、半速和四分之三速三档。点「放大」可以拖动特写。下方按动作阶段定格，字幕提示方向与呼吸。侧平举和面拉实拍中的黄绿色点是肘，蓝绿色点是腕。
+- 每个动作有两个常见问题。展开后点「定格对照」，对照画面读纠正提示，再点「半速回看」重放关键一段。页面不使用摄像头，不会自动分析自己的动作。
+- 肩日封面或「训练指南」可看 100 秒竖屏精讲《练肩先看肘》。点章节跳到侧平举、面拉、无靠背推肩、俯身反飞或反向蝴蝶机。视频为静音字幕版。
+- 视频按需载入。出门前连 Wi-Fi 点「缓存本次示范」，或在「计划与数据」里打开「示范与缓存」，分别缓存全部动作或肩部精讲。显示已缓存后可离线观看，浏览器仍可能回收存储。不能解码 MP4 的部分浏览器会使用同一片段的低帧率画面。清除视频缓存会保留训练记录。
+
+## 训练流程
+
 - 点「先热身，再训练」逐项查看当天的热身。肩日提供可选的肩后外侧和上背轻滚、弹力带外旋、宽握举杆和推肩试重。胸腿日切到腿举前再提示下肢热身。热身可跳过、回看，记录与正式组分开。
-- 点「看示范」逐步查看动作、器械设置、握法、呼吸和常见错误。23 项示意均由页面本地绘制。特写中的黄绿色点与蓝绿色点标记关节和握点，点击可放大。呼吸、行进方向和字幕与画面同步，可暂停、慢放或拖动。在线演示需手动跳转外部网站。
 - 递增热身不计入正式组。第 9 到 28 天的靠背 4 组推肩与卧推可使用等重、递增或顶组回退。组间根据实际次数和余力给出提示，参考数字不会自动打卡。
 - 常规日每个动作至少 2 个正式组。等重训练可按状态加组，只影响当天。绳索侧平举常规每侧 2 组，可试第 3 组或在末组记录短歇追加。首段和左右追加次数分开，追加不用于判断加重。
 - 「编排依据」解释动作顺序、训练量与余力。每个动作内有「为什么练这个动作」，可以打开研究或训练原则的参考资料。
@@ -36,6 +46,19 @@
 
 没有训练账号、远程记录数据库、统计脚本或第三方 SDK。训练、档案和设置只写入当前入口的本地存储。托管服务仍会处理静态资源请求，打开外部演示或参考资料会访问对应网站。
 
-第一次从主屏幕联网打开，等页面下方出现「离线页面已就绪」。旧版联网后完全关闭、重开即可使用缓存的新页面。已经记录过的旧版训练日保留原组数。新版在「计划与数据」中可检查更新。
+第一次从主屏幕联网打开，等页面下方出现「离线页面已就绪」。从原主屏幕入口联网打开，在右上角「计划与数据」里点「检查更新」。新版本下载完成后点「重新打开新版本」，或结束记录后完全关闭并重开。已经记录过的旧版训练日保留原组数。新版在「计划与数据」中可检查更新。
 
 主屏幕、浏览器、微信可能各有一份存储。请固定入口，并定期在「备份」中复制完整记录到私人备忘录或导出 JSON。换设备、清除数据或系统回收空间可能移除本机记录。CSV 供查看，恢复请用完整备份。请勿将备份提交到公开仓库。
+
+
+## 影像与授权
+
+- [Exercise video by Your Move](https://ymove.app/exercise-api)。取自 [免费实拍系列](https://ymove.app/free-exercise-videos)，用于动作学习。视频按训练节奏剪辑、转码或裁切，部分镜头增加了关节标记。片源不作为独立视频素材库分发。
+- [Exercise animations by OpenReps](https://github.com/murillowelsi/openreps)，按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 使用。调整节奏、画幅与播放格式，配以中文提示。
+- [human-muscle-rig](https://github.com/robin38n/human-muscle-rig/releases/tag/v1.2.0) © 2026 Robin Neubauer, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Adapted from BodyParts3D, © The Database Center for Life Science licensed under [CC Attribution 4.0 International](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/). 在模型基础上重设动作与视角，搭建器械、加入着色与中文说明。
+- [wger](https://wger.de/api/v2/video/) 上由 Goulart 提供的实拍经节选、缩放、变速和转码。以下片段及相关改编预览与兼容播放帧沿用 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)，原片为[单臂绳索侧平举](https://wger.de/media/exercise-video/349/c4f0a4e3-fac5-427e-952e-32f68f759730.mp4)、[反向蝴蝶机飞鸟](https://wger.de/media/exercise-video/1775/4e40061f-6f69-4ba0-9938-af7081180401.mp4)、[坐姿俯身反飞](https://wger.de/media/exercise-video/82/8a184f93-3097-4bb7-8abf-6902a9e609ae.mp4)、[坐姿杠铃推举](https://wger.de/media/exercise-video/566/7e0d9484-1226-486c-9c57-990fac0e258a.mp4)、[引体向上](https://wger.de/media/exercise-video/475/11ab2a25-ca6b-481f-9161-1043c17e2534.mp4)、[单臂哑铃划船](https://wger.de/media/exercise-video/81/e77555c7-8165-44c9-904d-2007471d8232.mp4)、[直臂下压](https://wger.de/media/exercise-video/1726/5225e2d2-7491-46d6-8fe4-935dadee9342.mp4)、[哑铃弯举](https://wger.de/media/exercise-video/1192/83e33344-7543-4e0f-81b4-43990d38e7f3.mp4)、[上斜推胸](https://wger.de/media/exercise-video/537/e8987644-a057-43e4-a404-b9794dfe23ad.mp4)、[双杠臂屈伸](https://wger.de/media/exercise-video/194/5a211a6c-18e4-4a71-ba99-a957f5eb53b0.mp4)、[坐姿腿弯举](https://wger.de/media/exercise-video/366/b230ec0b-1c08-4578-9d27-7e7fd5ff6392.mp4)、[哑铃罗马尼亚硬拉](https://wger.de/media/exercise-video/507/7dbdf3ed-cd14-4a1a-8906-3f8bde7b87f1.mp4)、[提踵](https://wger.de/media/exercise-video/622/1eb8afcb-4c81-49d1-87be-bccec261473e.mp4)。
+- 四日封面为生成式运动摄影风格插画。示范与封面分开制作。教学中的标色仅帮助看清身体部位，关节标记是图像中的近似位置。
+
+## 教学参考
+
+可结合 [ACE 侧平举](https://www.acefitness.org/resources/everyone/exercise-library/26/lateral-raise/)、[NASM 面拉](https://www.nasm.org/resource-center/exercise-library/face-pull)、[StrengthLog 坐姿推肩](https://www.strengthlog.com/seated-smith-machine-shoulder-press/)和[反向蝴蝶机](https://www.strengthlog.com/reverse-machine-fly/)核对手位和方向。[Damas 等的综述](https://pubmed.ncbi.nlm.nih.gov/29282529/)讨论了肌肉损伤与肌肥大。建议同时观察动作质量和长期负荷记录。
