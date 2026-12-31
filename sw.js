@@ -1,7 +1,7 @@
 // Only the public application shell is cached. Logs remain in localStorage.
 const root=self.registration.scope
 const prefix='vform30-'+new URL(root).pathname+'-'
-const release='2.3.0',version=prefix+release
+const release='2.3.1',version=prefix+release
 const resources=['index.html','athlete.jpg','app.webmanifest','icon-180.png','icon-192.png','icon-512.png'].map(n=>new URL(n,root).href)
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(version)

@@ -411,7 +411,41 @@ strong{font-weight:700}button{touch-action:manipulation}
 .zoomed .liveCue b{grid-area:2/1/3/3;min-height:32px;font-size:17px;margin-bottom:0}.zoomed .liveCue span{grid-area:1/2}.zoomed #viewSize{padding:5px 10px;font-size:13px}
 @media(min-width:500px){.lensRow{grid-template-columns:minmax(0,1.15fr) 1fr;gap:18px}.liveCue b{font-size:18px}.liveCue small,.liveCue span{font-size:14px}.lensBox canvas{max-height:160px;object-fit:contain}}
 @media(max-width:359px){.lensRow{gap:8px;grid-template-columns:49% 1fr}.liveCue b{font-size:14px;min-height:41px}.liveCue small{font-size:11px}.liveCue span{font-size:10px}.chooseSetup .spread{gap:8px}.chooseSetup b{font-size:15px}.chooseSetup .spread button{font-size:13px;padding:8px}.keyline{font-size:11px}.airLine{gap:8px}.airLine strong{font-size:14px}}
-</style></head><body><header><div class="wrap bar"><button class="brand" onclick="go(0,today())" aria-label="返回今日"><svg viewBox="0 0 40 38"><rect x="0" y="0" width="40" height="38" rx="11" fill="#181c19"/><path d="M5 9h8l5 13L27 9h8L20 30h-5Z" fill="#ccfa50"/><path d="M17 9h6l-4 6Z" fill="#ccfa50"/></svg>VFORM<span class="edition">2.3</span></button><nav id="nav"></nav><div class="row"><button id="storeHint" onclick="transfer()">本机记录</button><button class="backup" onclick="transfer()">备份</button><button class="round" id="gear" onclick="settings()" aria-label="计划设置"></button></div></div></header><div id="warn" class="warn"></div><main class="wrap"><div id="app"></div><footer>VFORM 2.3　/　本机保存　·　<span id="offlineHint">检查离线状态…</span></footer></main><dialog id="dlg"><div id="panel"></div><div id="clock"></div></dialog><div id="toast" class="toast" role="status"></div><input hidden type="file" accept=".json" id="upload"><script>
+
+/* Reconcile a session without changing the raw workout. */
+.auditGo{font-weight:700;font-size:14px;min-height:42px;color:var(--deep);background:var(--soft);border-radius:12px;padding:8px 12px}
+.chooseSetup>.auditGo,#panel .modal>.auditGo{width:100%;margin-top:12px}
+.chooseSetup>.auditGo{background:var(--lime);color:var(--ink)}
+.auditPanel .head{margin-bottom:13px}
+.auditState{display:flex;gap:7px;align-items:center;font-weight:700;font-size:15px;background:var(--soft);color:var(--deep);padding:10px 12px;border-radius:10px}
+.auditList>div,.auditChecks>div,.auditCols{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
+.auditList>div{padding:5px 1px;font-size:15px;min-height:44px}
+.auditPlay{font-weight:600;font-size:inherit;min-height:40px;text-align:left;justify-content:flex-start}
+.auditPlay svg{width:25px;height:25px;padding:6px 5px 6px 7px;color:#334713;background:var(--soft);border-radius:50%}
+.auditPanel .auditList>div{font-size:15px}
+.auditList .pending{color:#85531a;background:#fff4df;border-radius:7px;font-size:13px;padding:3px 6px}
+.auditList b{white-space:nowrap}
+.auditMemo,.auditRaw p{color:#4b5650;font-size:14px;line-height:1.65;margin-top:11px;white-space:pre-wrap;overflow-wrap:anywhere}
+.auditRaw,.auditPaste{margin-top:12px;background:var(--paper);border-radius:12px;padding:0 13px}
+.auditRaw[open],.auditPaste[open]{padding-bottom:13px}
+.auditRaw summary,.auditPaste summary{font-size:14px;font-weight:700;line-height:1.45;padding:12px 0}
+.auditPaste textarea,#auditMemo{margin:7px 0;min-height:62px;line-height:1.45;font-size:16px;height:auto}
+.auditPaste .secondary{background:white}
+.auditCols{color:var(--gray);font-size:13px;font-weight:700;padding:14px 6px 6px 0}
+.auditChecks label{flex:1;display:flex;align-items:center;gap:9px;min-height:51px;line-height:1.45;font-size:15px;font-weight:600}
+.auditChecks input[type=checkbox]{flex-shrink:0;appearance:auto;-webkit-appearance:checkbox;accent-color:#456712;margin:0;width:20px;height:20px}
+.auditChecks input[type=text]{margin:0;padding:6px 3px;height:40px;width:67px;background:var(--paper);text-align:center;font-size:16px;font-weight:700;border-radius:10px;border:1px solid transparent}
+.auditChecks input[type=text]::placeholder{font-weight:400;font-size:14px;color:#757f78}
+.auditChecks input[type=text]:focus{background:white;border-color:#6f8d24}
+.auditChecks>div:has(input:checked){color:#3f570d}
+.auditChecks>div:has(input:checked) input[type=text]{background:var(--soft)}
+.auditConfirm{margin:9px 0 13px;background:var(--paper);border-radius:12px;padding:11px 14px;line-height:1.5}
+.auditConfirm .micro,.auditPaste .micro{margin:4px 0 0}
+.auditConfirm b{display:block;font-size:15px;color:var(--deep)}
+.auditNotice{display:block;width:100%;border-radius:10px;background:var(--soft);padding:11px 9px;color:#4f5d27;margin:8px 0 12px;font-size:13px;line-height:1.65}
+@media(max-width:360px){.auditChecks label,.auditList>div{font-size:14px}.auditChecks label{gap:6px}.auditGo{font-size:13px;padding:7px 9px;gap:4px}.auditChecks input[type=text]{width:61px}}
+
+</style></head><body><header><div class="wrap bar"><button class="brand" onclick="go(0,today())" aria-label="返回今日"><svg viewBox="0 0 40 38"><rect x="0" y="0" width="40" height="38" rx="11" fill="#181c19"/><path d="M5 9h8l5 13L27 9h8L20 30h-5Z" fill="#ccfa50"/><path d="M17 9h6l-4 6Z" fill="#ccfa50"/></svg>VFORM<span class="edition">2.3.1</span></button><nav id="nav"></nav><div class="row"><button id="storeHint" onclick="transfer()">本机记录</button><button class="backup" onclick="transfer()">备份</button><button class="round" id="gear" onclick="settings()" aria-label="计划设置"></button></div></div></header><div id="warn" class="warn"></div><main class="wrap"><div id="app"></div><footer>VFORM 2.3.1　/　本机保存　·　<span id="offlineHint">检查离线状态…</span></footer></main><dialog id="dlg"><div id="panel"></div><div id="clock"></div></dialog><div id="toast" class="toast" role="status"></div><input hidden type="file" accept=".json" id="upload"><script>
 const DB={
 press:['史密斯推肩','三角肌前束、中束','8–12',120,'靠背接近直立，调好安全限位。双脚踩稳，肋骨收好，前臂接近竖直。在肩部舒服的范围内下放，再向上推，避免用腰顶起。','坐姿器械推肩','press'],
 side:['哑铃侧平举','三角肌中束','12–18',75,'微微前倾，肘微屈并保持角度。双臂在身体稍前方展开，肘带着手到接近肩高，缓慢回落。耸肩或甩起来就减重。','侧平举机','side'],
@@ -519,7 +553,9 @@ function plan(d,x={}){
  a.v20=!!x.v20&&!a.old
  a.v22=!!x.v22&&!a.v20&&!a.old
  a.style=a.t===0&&currentModel(a)&&['seat','power'].includes(x.style)?x.style:'support'
- a.separate=!!x.separate&&a.t===0
+ a.audit=a.t===0?cleanAudit(x.audit):null
+ if(a.audit){const ids=Object.keys(a.audit.items);a.title=!ids.includes('core')?'肩部训练':ids.length===1?'核心训练':'肩部 + 核心'}
+ a.separate=(!!x.separate||!!a.audit)&&a.t===0
  let extraTime=0
  for(let e of a.items){
   e.baseN=e.n
@@ -682,6 +718,13 @@ function exerciseHistory(e,before=31){
  for(const a of days){
   if(a.d>=before)break
   const other=a.items.find(k=>k.id===e.id),x=log(a.d)
+  if(a.audit){
+   if(!Object.hasOwn(a.audit.items,e.id)&&!other&&!hasPain(x)&&!x.coach?.[e.id]?.paused)continue
+   if(!auditKeys().includes(e.id))continue
+   const item=other||e
+   result.push({a,e:item,c:{mode:'level',paused:!!x.coach?.[e.id]?.paused,variant:false},rows:[],split:false,drop:false,invalid:true,hit:false,complete:false,maxkg:-Infinity,ok:false})
+   continue
+  }
   if(!other)continue
   const rows=Array.from({length:other.n},(_,j)=>x[e.id+j]||{})
   if(!rows.some(z=>z.ok)&&!x.coach?.[e.id]?.paused&&!x.coach?.[e.id]?.fresh&&!x.coach?.[e.id]?.variant&&!['疼痛或不适','疲劳明显'].includes(x.feel))continue
@@ -723,6 +766,7 @@ function schemeLoads(a,e,c){
 function earlierStep(a,e,x){
  if(x.coach?.[e.id]?.step)return x.coach[e.id].step
  if(!x.coach?.[e.id]?.fresh)for(let d=a.d-1;d>0;d--){
+  if(days[d-1]?.audit&&auditKeys().includes(e.id))break
   const cfg=log(d).coach?.[e.id]
   if(cfg?.step&&!cfg.variant)return cfg.step
   if(cfg?.fresh)break
@@ -769,6 +813,7 @@ function workConfig(a,e,x=log(a.d)){
   for(let d=a.d-4;d>=1;d-=4){
    const last=log(d)
    if(hasPain(last)||last.coach?.seat?.paused||last.coach?.press?.paused)return result('painBefore','先确认无痛','前次肩日有不适或暂停推肩。先确认可以无痛活动，必要时由专业人员评估。换个坐姿也先不加重。')
+   if(days[d-1]?.audit)continue
    if(Object.keys(last).some(k=>/^(seat|press)[0-9]+$/.test(k)&&last[k]?.ok))break
   }
  }
@@ -785,6 +830,7 @@ function workConfig(a,e,x=log(a.d)){
   return result('custom','手动配重',manual?'已采用你设置的重量。先确认器械、档位和当天状态。':'在配重方案中设置能控制的顶组重量。',manual)
  }
  if(c.fresh)return result('fresh','重新试重','这次更换了器械或计重方式。重新从可控的轻重量开始，两次同条件达标后再试加重。')
+ if(g?.a.audit)return result('variantBefore','重新试重','上次已校对实际动作，原始打卡不用于配重。热身后从可控的轻重量开始。')
  if(!g)return result('first','首次试重','没有本动作的正式组记录。热身后选能做满次数下限、仍有目标余力的重量。')
  if(g.a.separate)return result('variantBefore','分开试重','上次已注明训练方式不同，保留原始记录。本次先轻量试做。')
  if(g.c.variant)return result('variantBefore','重新试重','上次是替代动作。换回原动作后，先用轻重量试做。')
@@ -878,6 +924,7 @@ function numberLine(e,c,values=c.weights){
 function nextSession(e,before=31){
  const g=exerciseHistory(e,before).at(-1)
  if(!g)return {text:'第一次记录。选能完成次数下限并留有目标余力的重量。'}
+ if(g.a.audit)return {text:g.c.paused||hasPain(log(g.a.d))?'上次有不适。先暂停试重。':'已校对的训练日只统计确定组数。下次先轻量试做，按实际次数与余力记录。'}
  const a=days.find(w=>w.d>g.a.d&&w.items.some(t=>t.id===e.id))
  if(!a){
   let note=g.c.paused||hasPain(log(g.a.d))?'上次有不适。先暂停试重。':g.split?'本次有短歇追加。':g.drop?'本次有递减记录。':tooTired(log(g.a.d))?'先看恢复。':''
@@ -991,7 +1038,8 @@ function sanitizeCoach(x,m,a){
  if(a.cut)m.cut=true
  if(a.v20)m.v20=true
  if(a.v22)m.v22=true
- if(a.separate)m.separate=true
+ if(x.separate===true&&a.t===0)m.separate=true
+ if(a.audit)m.audit=a.audit
  if(a.style!=='support')m.style=a.style
  for(let e of a.items)if(e.n>e.baseN)(m.extra??={})[e.id]=e.n-e.baseN
  cleanPrep(x,m,a)
@@ -1116,7 +1164,7 @@ function advice(s){
  return '第 '+(i+1)+' 周比上周均重'+(delta===0?'持平。':(delta>0?'增加 ':'减少 ')+Math.abs(delta)+' kg。')+'恢复训练前期体重易波动，建议结合围度与动作表现观察。'
 }
 
-function summary(s){let sets=0,done=0,rest=0;for(let d=1;d<=30;d++){let x=s.log[d]||{},a=plan(d,x);if(x.done)a.total?done++:rest++;for(let e of a.items)for(let j=0;j<e.n;j++)if((x[e.id+j]||{}).ok)sets++}return {done,rest,sets}}
+function summary(s){let sets=0,done=0,rest=0;for(let d=1;d<=30;d++){let x=s.log[d]||{},a=plan(d,x);if(x.done)a.total?done++:rest++;if(a.audit){sets+=auditedCounts([a]).sets;continue}for(let e of a.items)for(let j=0;j<e.n;j++)if((x[e.id+j]||{}).ok)sets++}return {done,rest,sets}}
 function initial(){return {v:1,rev:4,start:iso(),log:{},bio:{}}}
 
 const $=id=>document.getElementById(id)
@@ -1192,7 +1240,7 @@ if(!dlg.showModal){
  dlg.close=function(){dlg.removeAttribute('open');dlg.style.cssText='';dlg.onclose?.()}
 }
 
-const release='2.3.0'
+const release='2.3.1'
 let registration,updateReady=false
 function showOffline(t){offlineHint.textContent=t;if($('offStatus'))$('offStatus').textContent=t}
 function queryCache(){
@@ -1282,7 +1330,7 @@ function restore(raw){
   if(raw.length>500000)throw Error()
   let z=clean(JSON.parse(raw.replace(/^\uFEFF/,'').trim())),b=summary(z)
   if(protect||memoryOnly){notify('无法安全覆盖，请在正常存储的页面恢复');return}
-  if(!confirm('备份开始日 '+z.start+'，共 '+b.done+' 次训练、'+b.sets+' 组。确认替换本机当前记录？'))return
+  if(!confirm('备份开始日 '+z.start+'，共 '+b.done+' 次训练、'+b.sets+' 组（不含待核）。确认替换本机当前记录？'))return
   try{if(lastSnapshot)localStorage.setItem(key+'.undo',lastSnapshot)}catch{}
   s=z;setMetrics();const ok=save();deadline=pause=0;tick();dlg.close();go(0,today());notify(ok?'备份已恢复':'请检查本机存储')
  }catch{notify('请使用完整的 VFORM 备份')}
@@ -1293,6 +1341,14 @@ function csvData(){
   let x=log(a.d),m=s.bio[a.d]||{},first=true
   let base=[a.d,date(a.d),a.title,x.done?'是':'']
   function row(vals,details=Array(12).fill('')){if(first)details[9]=prepSummary(a,x);rows.push([...base,...vals,...(first?[...metrics.map(([k])=>m[k]??''),x.feel||'',x.note||'']:Array(8).fill('')),...details]);first=false}
+  if(a.audit){
+   for(const [id,n] of Object.entries(a.audit.items)){
+    const detail=Array(12).fill('')
+    detail[0]='已校对';detail[1]=n===null?'已练，组数待核':'合计 '+n+' 组';detail[4]=x.coach?.[id]?.paused?'已暂停':'';detail[11]='仅记录'
+    row([auditName(id),'','','','','','',n===null?'已练，组数待核':n+' 组'],detail)
+   }
+   continue
+  }
   if(!a.total)row(Array(8).fill(''))
   for(let e of a.items)for(let j=0;j<e.n;j++){let z=x[e.id+j]||{}
    const c=configFor(a,e,x),q=rx(a,e,c.mode,j)
@@ -1344,17 +1400,20 @@ function home(){
  return `<div class="spread title"><div class="row"><h1>${label}</h1><span class="muted small">${dt.getMonth()+1}月${dt.getDate()}日 <span class="dateFull">星期${'日一二三四五六'[dt.getDay()]}</span></span></div>
  <div class="row"><button class="round" aria-label="前一天" onclick="go(0,day-1)" ${day===1?'disabled':''}>${ic('left',16)}</button><button class="dayno" onclick="go(1)"><b>Day ${pad(day)}</b><small>/ 30</small></button><button class="round" aria-label="后一天" onclick="go(0,day+1)" ${day===30?'disabled':''}>${ic('right',16)}</button></div></div>
  <div class="grid"><div class="stack"><section class="hero"><div class="eyebrow">第 ${a.r} 轮　/　${a.phase}${x.done?'　✓ 已打卡':''}</div><h2>${a.title}</h2>
- <div class="info">${a.total?`<span>${ic('gym')} ${a.items.length} 个动作</span><span>${ic('list')} ${a.total} 组</span><span>${ic('time')} 约 ${a.min} 分钟</span>`:'<span>'+ic('moon')+' 练三休一　·　今天不安排力量训练</span>'}</div>
- <button class="cta" onclick="${a.total&&!x.done?'startToday()':'finish()'}">${a.total&&!x.done?ic('play',16):ic('tick')}${x.done?'查看打卡':!a.total?'休息打卡':n===a.total?'完成训练':n?'继续训练':needsWarm(a,'main')?'先热身，再训练':'开始训练'}${ic('arrow',19)}</button></section>
+ <div class="info">${a.audit?auditInfo(a):a.total?`<span>${ic('gym')} ${a.items.length} 个动作</span><span>${ic('list')} ${a.total} 组</span><span>${ic('time')} 约 ${a.min} 分钟</span>`:'<span>'+ic('moon')+' 练三休一　·　今天不安排力量训练</span>'}</div>
+ <button class="cta" onclick="${a.total&&!x.done&&!a.audit?'startToday()':'finish()'}">${a.total&&!x.done&&!a.audit?ic('play',16):ic('tick')}${x.done?'查看打卡':a.audit?'查看记录':!a.total?'休息打卡':n===a.total?'完成训练':n?'继续训练':needsWarm(a,'main')?'先热身，再训练':'开始训练'}${ic('arrow',19)}</button></section>
  <div class="tabbar">${days.filter(q=>q.r===a.r).map(q=>`<button class="${q.d===day?'on':''}" onclick="go(0,${q.d})"><b>${pad(q.d)}</b> ${q.short}</button>`).join('')}</div>
- ${a.t===0?shoulderChoice(a,x):''}${a.total?prepBanner(a):''}<section class="card"><div class="spread head"><div class="row"><h2>${a.total?'动作清单':'恢复建议'}</h2>${a.total?`<span class="badge ${n?'good':''}">${n} / ${a.total} 组</span>`:''}</div>
+ ${a.audit?auditPanel(a,x):` ${a.t===0?shoulderChoice(a,x):''}${a.total?prepBanner(a):''}<section class="card"><div class="spread head"><div class="row"><h2>${a.total?'动作清单':'恢复建议'}</h2>${a.total?`<span class="badge ${n?'good':''}">${n} / ${a.total} 组</span>`:''}</div>
  <button class="link" onclick="${a.total?'showBasis()':'help()'}">${ic('book',16)} ${a.total?'编排依据':'恢复说明'}</button></div>
  ${effortHead(a,x)}${daySuggestion(a)}${a.total?liftList(a):restTasks.map(([t,c],i)=>'<div class="box"><h3>'+t+'</h3><p class="note">'+c+'</p></div>').join('')}
- <button class="secondary full bottom" onclick="finish()">${ic(x.done?'tick':'edit',17)}${x.done?'查看或修改记录':a.total?'结束训练并记录':'记录恢复情况'}</button>${copyDayButton(a.d)}</section></div>
- <aside class="stack">${calendarCard()}${snapshot()}<section class="card tint"><h3 class="row">${ic('target')}本轮提示</h3><p class="note">${a.cut?'今天按减量组数完成即可，恢复不足可以多休一天。':coaching[a.p]}</p><button class="link bottom" onclick="go(3)">查看增肌方案 ${ic('arrow',16)}</button></section></aside></div>`
+ <button class="secondary full bottom" onclick="finish()">${ic(x.done?'tick':'edit',17)}${x.done?'查看或修改记录':a.total?'结束训练并记录':'记录恢复情况'}</button>${copyDayButton(a.d)}</section>`}</div>
+
+
+
+ <aside class="stack">${calendarCard()}${snapshot()}<section class="card tint"><h3 class="row">${ic('target')}本轮提示</h3><p class="note">${a.audit?'这天按实际动作统计，组数不确定时留空。下次训练前用轻重量确认动作和余力。':a.cut?'今天按减量组数完成即可，恢复不足可以多休一天。':coaching[a.p]}</p><button class="link bottom" onclick="go(3)">查看增肌方案 ${ic('arrow',16)}</button></section></aside></div>`
 }
 function calendar(){
- return `<div class="spread title"><div><h1>30 天计划</h1><p class="sub">${s.start} 至 ${date(30)}<span class="sep">　·　练三休一</span></p></div><button class="secondary" onclick="settings()">${ic('cal')}改日期</button></div><div class="cycles">${Array.from({length:8},(_,i)=>{let ds=days.slice(i*4,i*4+4);return `<section class="card"><div class="spread head"><h2>第 ${i+1} 轮</h2><span class="badge good">${ds[0].phase}　·　余力 ${ds[0].rir} 次</span></div>${ds.map(a=>`<button class="line ${day===a.d?'active':''}" onclick="go(0,${a.d})"><span class="num">${pad(a.d)}</span><small>${md(a.d)}</small><div class="grow"><b>${a.title}</b><small>${a.total?a.items.length+' 动作 · '+a.total+' 组 · 约 '+a.min+' 分钟':'完全休息或轻松散步'}</small></div>${log(a.d).done?'<span class="badge good">✓ 已打卡</span>':dayAt(s.start)===a.d?'<span class="badge">今天</span>':''}${ic('right',15)}</button>`).join('')}<p class="note box">${i===7?'第 30 天结束本期。继续训练时，第 31 天接胸和三头，第 32 天休息。':coaching[ds[0].p]}</p></section>`}).join('')}</div>`
+ return `<div class="spread title"><div><h1>30 天计划</h1><p class="sub">${s.start} 至 ${date(30)}<span class="sep">　·　练三休一</span></p></div><button class="secondary" onclick="settings()">${ic('cal')}改日期</button></div><div class="cycles">${Array.from({length:8},(_,i)=>{let ds=days.slice(i*4,i*4+4);return `<section class="card"><div class="spread head"><h2>第 ${i+1} 轮</h2><span class="badge good">${ds[0].phase}　·　余力 ${ds[0].rir} 次</span></div>${ds.map(a=>`<button class="line ${day===a.d?'active':''}" onclick="go(0,${a.d})"><span class="num">${pad(a.d)}</span><small>${md(a.d)}</small><div class="grow"><b>${a.title}</b><small>${a.audit?auditTotal(a):a.total?a.items.length+' 动作 · '+a.total+' 组 · 约 '+a.min+' 分钟':'完全休息或轻松散步'}</small></div>${log(a.d).done?'<span class="badge good">✓ 已打卡</span>':dayAt(s.start)===a.d?'<span class="badge">今天</span>':''}${ic('right',15)}</button>`).join('')}<p class="note box">${i===7?'第 30 天结束本期。继续训练时，第 31 天接胸和三头，第 32 天休息。':coaching[ds[0].p]}</p></section>`}).join('')}</div>`
 }
 function graph(){
  let [k,n,u,v]=metrics[metric],arr=series(s,k),a=v?[[0,v],...arr]:arr
@@ -1369,7 +1428,7 @@ function report(){
  <details class="bottom"><summary>全部记录 · ${arr.length} 天</summary>${arr.slice().reverse().map(([d,x])=>`<button class="spread line" onclick="record(${d})"><span>D${pad(d)}　${md(d)}</span><b>${x} ${u}</b>${ic('edit',16)}</button>`).join('')||'<p class="note">暂无新增数据。</p>'}</details></section>
  <section class="card"><h2>晨重周均 <small>kg</small></h2><div class="week bottom">${weeks(s).map(({count,avg},i)=>`<div><small>第 ${i+1} 周</small><b>${avg||'—'}</b><small>${count} 次</small></div>`).join('')}</div><p class="note box">${advice(s)}</p><p class="note">肩腰比　${ratios.length?ratios.map(([d,x])=>'D'+d+' · '+x).join('　→　'):'同一天记录肩围、腰围后显示'}</p></section>
 </div>
- <div class="stack"><section class="card"><h2>本期累计</h2><div class="stats"><div><b>${b.done}<small> / 23</small></b><small>训练打卡</small></div><div><b>${b.rest}<small> / 7</small></b><small>恢复打卡</small></div><div><b>${b.sets}</b><small>完成组数</small></div></div><button class="secondary full" onclick="showJournal()">查看每日记录</button></section>
+ <div class="stack"><section class="card"><h2>本期累计</h2><div class="stats"><div><b>${b.done}<small> / 23</small></b><small>训练打卡</small></div><div><b>${b.rest}<small> / 7</small></b><small>恢复打卡</small></div><div><b>${b.sets}</b><small>完成组数</small></div></div>${auditedCounts(days).pending?'<p class="auditNotice">另有 '+auditedCounts(days).pending+' 项已练，组数待核，未计入累计。</p>':''}<button class="secondary full" onclick="showJournal()">查看每日记录</button></section>
  ${setVolumes()}<section class="card tint"><h2>30 天观察目标</h2><p class="note bottom">关注腰围、体重周均与动作质量。推肩、侧平举、引体、卧推中，争取两项同重多做 1–2 次。</p><button class="link bottom" onclick="go(3)">查看完整分析 ${ic('arrow')}</button></section>
  ${profileCard()}</div></div>`
 }
@@ -2396,7 +2455,7 @@ function exercise(i){
  <div class="worktitle"><div><b>${e.n} 组 · ${desc(c)}</b><small>${e.muscle}　·　休 ${e.rest} 秒</small></div><span class="badge good">留 ${a.rir} 次</span></div>
  <button class="quickform" onclick="teach(${i})">${ic('play',12)} ${lessons[e.id][8]} ${ic('right',13)}</button>
  ${moveWhy(e.id)}${configPanel(a,e,c)}${warmBlock(a,e,c)}
- ${g&&(a.old||m.j===-1||isFree(e))?`<details class="toolbox previous><summary>上次 · D${pad(g.a.d)}<strong>${g.c.variant?'替代动作':g.c.paused?'已暂停':g.rows.filter(z=>z.ok).length+' 组'} ${ic('right',14)}</strong></summary><div class="micro"><p>${previous||'没有可比较的重量和次数。'}</p></div></details>`:''}
+ ${g&&!g.a.audit&&(a.old||m.j===-1||isFree(e))?`<details class="toolbox previous"><summary>上次 · D${pad(g.a.d)}<strong>${g.c.variant?'替代动作':g.c.paused?'已暂停':g.rows.filter(z=>z.ok).length+' 组'} ${ic('right',14)}</strong></summary><div class="micro"><p>${previous||'没有可比较的重量和次数。'}</p></div></details>`:''}
  <div id="activeAdvice" aria-live="polite">${adviceHtml(a,e,c)}</div>
  <div class="setbox ${aux?'assisted':''}">
  <div class="reps repcap"><span>组</span><span>重量 kg</span><span>次数</span><span>余力</span><span>完成</span></div>
@@ -2426,11 +2485,13 @@ function setVolumes(){
  for(let a of days)for(let e of a.items){
   if(!ids.includes(e.id))continue
   target+=e.n
+  if(a.audit)continue
   for(let i=0;i<e.n;i++)if(log(a.d)[e.id+i]?.ok&&!configFor(a,e).variant)done++
  }
- return [name,done,target]
+ const checked=auditedCounts(days,ids)
+ return [name,done+checked.sets,target,checked.pending]
  })
- return `<section class="card volume">${lateralReport()}<div class="spread head"><h2>部位训练量</h2><span class="badge">完成 / 计划</span></div>${amounts.map(([name,n,v])=>`<div class="volumeRow"><span>${name}</span><div><i style="width:${n/Math.max(v,1)*100}%"></i></div><b>${n} / ${v}</b></div>`).join('')}<p class="micro">全月按主要发力部位统计正式组。单侧两边完成算 1 组，热身与替代动作不计入部位进度。总组数含替代动作。</p></section>`
+ return `<section class="card volume">${lateralReport()}<div class="spread head"><h2>部位训练量</h2><span class="badge">完成 / 计划</span></div>${amounts.map(([name,n,v,missing])=>`<div class="volumeRow"><span>${name}</span><div><i style="width:${Math.min(100,n/Math.max(v,1)*100)}%"></i></div><b>${missing?(n?n+'+':'待核'):n} / ${v}</b></div>`).join('')}<p class="micro">全月按主要发力部位统计正式组。单侧两边完成算 1 组，热身与替代动作不计入部位进度。总组数含替代动作。${auditedCounts(days).pending?'有待核项时，数字后加「+」表示只计入已核组数。':''}</p></section>`
 }
 function workText(g){
  let ok=g.rows.filter(z=>z.ok&&hasValue(z.rep))
@@ -2458,7 +2519,7 @@ function strengthCard(){
  let html=order.map((id,i)=>{
   const e=days.flatMap(a=>a.items).find(b=>b.id===id)
   if(!e)return ''
-  let past=exerciseHistory(e),g=past.at(-1)
+  let past=exerciseHistory(e).filter(v=>!v.a.audit),g=past.at(-1)
   if(!g&&i>=5)return ''
   let rec=nextSession(e),diff=progressCompare(past.at(-2),g)
   return `<details ${i===0&&g?'open':''}><summary><b>${e.name}</b><span>${g?(g.c.variant?'替代动作':g.c.paused?'暂停':workText(g)):'待记录'}</span></summary><div class="recBox"><b>${rec.candidate?'可试小幅加重':'下次怎么练'}</b><p>${rec.text}</p></div>${diff?'<p class="micro">'+diff+'</p>':''}${past.slice().reverse().map(h=>`<button class="libitem" onclick="go(0,${h.a.d})"><b>D${pad(h.a.d)}</b> <small>${h.c.variant?'替代':h.a.old?'原版':isBody(e)?'自重类':schemes[h.c.mode]}</small><strong>${workText(h)}</strong>${ic('right',14)}</button>`).join('')}</details>`
@@ -2564,13 +2625,16 @@ function lateralReport(){
  let hit=0,total=0,pauseSets=0
  for(let a of days.filter(q=>q.d>=from&&q.d<=end))for(let e of a.items.filter(i=>['side','cable'].includes(i.id))){
    total+=e.n
-   if(configFor(a,e).variant)continue
+   if(a.audit||configFor(a,e).variant)continue
    for(let j=0;j<e.n;j++){
     let z=log(a.d)[e.id+j]
     if(z?.ok){hit++;if(z.split||withDrop(z))pauseSets++}
    }
  }
- return `<div class="rationale"><b>中束直接组 · D${pad(from)}–D${pad(end)}</b><div><strong>${hit}</strong> / ${total} 组</div><p>按所选日及此前最多 6 天的实际记录统计。哑铃和绳索合计，含 ${pauseSets} 个延长组。左右各做完一次算 1 组。</p></div>`
+ const selected=days.filter(q=>q.d>=from&&q.d<=end)
+ const checked=auditedCounts(selected,['side','cable'])
+ hit+=checked.sets
+ return `<div class="rationale"><b>中束直接组 · D${pad(from)}–D${pad(end)}</b><div><strong>${checked.pending?(hit?hit+'+':'待核'):hit}</strong> / ${total} 组</div><p>按所选日及此前最多 6 天的实际记录统计。${checked.pending?'另有 '+checked.pending+' 项组数待核，暂不计入。':''}哑铃和绳索合计，逐组记录中含 ${pauseSets} 个延长组。左右各做完一次算 1 组。</p></div>`
 }
 const prepMoves={
  flank:['泡沫轴 · 肩后外侧','可选 · 每侧 20 秒','侧后方靠墙，把轴轻放在肩胛外缘下方的背部肌肉上。身体只略靠，屈伸膝盖让轴短距离移动。左右各做一次。避开腋窝、肩关节和骨头。','缓慢呼吸，能放松就够了。不要往腋下顶，疼或麻就跳过。',20,'flank'],
@@ -2758,7 +2822,7 @@ function startQuick(el,seconds){
 }
 // Deliberate, on-device actions only. Never transfer loads between different variants.
 function hasWorkout(a,x=log(a.d)){
- return !!(x.done||x.note||x.feel||x.separate||anySets(x,a.items)||Object.keys(x.coach||{}).length||Object.keys(x.extra||{}).length)
+ return !!(x.done||x.note||x.audit||x.feel||x.separate||anySets(x,a.items)||Object.keys(x.coach||{}).length||Object.keys(x.extra||{}).length)
 }
 function styleLabel(a){
  return a.style==='seat'?'坐姿无靠背':a.style==='power'&&!a.cut&&a.items[0].baseN===4?'靠背 · 4 组':'坐姿靠背'
@@ -2767,25 +2831,28 @@ function shoulderChoice(a,x){
  const locked=!currentModel(a)||hasWorkout(a,x)||x.prep?.main?.seat||x.prep?.main?.press
  const old=[...days].reverse().find(w=>w.t===0&&w.d<a.d&&hasWorkout(w))
  const past=hasWorkout(a,x)?a:old
- const action=past?`<button class="editold" onclick="separateDay(${past.d})">D${pad(past.d)} ${past.separate?'已单独记录 · 查看':'动作不同？单独记录'} ${ic('right',13)}</button>`:''
+ const action=past?.audit?auditButton(past.d,'查看 D'+pad(past.d)+' 校对'):past?`<button class="editold" onclick="separateDay(${past.d})">D${pad(past.d)} ${past.separate?'已排除配重 · 查看':'仅排除配重，保留组数'} ${ic('right',13)}</button>`:''
  return `<div class="chooseSetup">
- <div class="spread"><div><small>${currentModel(a)?(a.r%2?'后束 · 蝴蝶机':'后束 · 俯身反飞'):'沿用原训练安排'}</small>
+ <div class="spread"><div><small>${mayAudit(a,x)&&!a.separate?'打卡与实际动作不同？':currentModel(a)?(a.r%2?'后束 · 蝴蝶机':'后束 · 俯身反飞'):'沿用原训练安排'}</small>
  <b>${a.separate?'仅记录，不沿用重量':!currentModel(a)?'已保留原组数':(a.style==='power'&&a.items[0].baseN===4?'靠背推肩 · 4 组':styleLabel(a)+'推肩')}</b></div>
  ${locked?'<button onclick="shoulderStudy()">看肩部教学 '+ic('play',12)+'</button>':'<button onclick="setupPress()">选坐姿 '+ic('right',14)+'</button>'}</div>
- ${action}</div>`
+ ${mayAudit(a,x)?auditButton(a.d):''}${action}</div>`
 }
 function separateDay(d){
  const a=days[d-1],x=log(d)
  if(a?.t!==0||!hasWorkout(a,x))return
+ if(a.audit)return editAudit(d)
  openBox('D'+pad(d)+' · 记录用途',`<h3>${x.separate?'本次独立保存':'本次参与后续配重'}</h3>
  <p class="note bottom">如果这次换了推肩支撑，或把正飞、反飞和递减组记在同一动作下，可以把这一天单独保存。只影响这天用于配重的方式，重量、组数、笔记和打卡不变。</p>
  <p class="note bottom">单独记录后，下次相同动作从轻重量重新试，不用这天的数字推荐加重或加组。疼痛标记仍然有效。可在此撤销。</p>
  <button class="dark full bottom" onclick="markSeparate(${d})">${x.separate?'重新用于配重':'只记录，排除本次配重'}</button>
+  ${mayAudit(a,x)?auditButton(a.d):''}
  <button class="secondary full bottom" onclick="dailyCard(${d})">查看当天训练摘要</button>`)
 }
 function markSeparate(d){
  const a=days[d-1],x=log(d)
  if(a?.t!==0||!hasWorkout(a,x))return
+ if(a.audit)return editAudit(d)
  x.separate=!x.separate
  const ok=save();dlg.close();render()
  if(ok)notify(x.separate?'已单独记录，原数据保留':'已恢复配重参考')
@@ -2824,7 +2891,7 @@ function dailyText(d){
  if(a.separate)out.push('训练方式不同，本次单独记录')
  const prep=prepSummary(a,x)
  if(prep)out.push('热身  '+prep)
- for(const e of a.items){
+ if(a.audit)out.push('',auditTotal(a),...auditBrief(a));else for(const e of a.items){
   const c=configFor(a,e,x),rows=[]
   for(let j=0;j<e.n;j++){
    const z=x[e.id+j]
@@ -3133,17 +3200,18 @@ setInterval(()=>{if(dlg.open)tick()},300)
 function finish(){
  let a=days[day-1],n=a.items.reduce((m,e)=>m+numDone(e),0),x=log(day)
  deadline=pause=0;tick()
- openBox('D'+pad(day)+' · '+(a.total?'训练小结':'恢复记录'),`<div class="box note">${a.total?'已勾选 '+n+' / '+a.total+' 组。'+(n<a.total?'允许按实际情况提前结束，未勾选的组不会计入统计。':'今天的计划组已全部完成。'):'今天不安排力量训练。可以记录一下睡眠、酸痛和关节状态。'}</div>
+ openBox('D'+pad(day)+' · '+(a.total?'训练小结':'恢复记录'),`<div class="box note">${a.audit?auditTotal(a):a.total?'已勾选 '+n+' / '+a.total+' 组。'+(n<a.total?'允许按实际情况提前结束，未勾选的组不会计入统计。':'今天的计划组已全部完成。'):'今天不安排力量训练。可以记录一下睡眠、酸痛和关节状态。'}</div>
+  ${mayAudit(a,x)?auditButton(a.d,a.audit?'修改校对':'校对实际动作'):''}
  <label class="block">整体感受<select id="feel" onchange="cur().feel=this.value;save();$('sessionRec').innerHTML=sessionNotes(days[day-1])">${['未选择','轻松','刚好','偏累','疲劳明显','疼痛或不适'].map(t=>'<option '+(x.feel===t?'selected':'')+'>'+t+'</option>').join('')}</select></label>
  <div id="sessionRec">${sessionNotes(a)}</div>
  <label class="block">训练笔记<textarea id="memo" maxlength="800" rows="4" placeholder="记录换了什么动作、实际重量或需要调整的地方…" oninput="cur().note=this.value;save()">${esc(x.note)}</textarea></label>
  ${copyDayButton(a.d)}
- ${a.total&&n<a.total?'<button class="secondary full" onclick="exercise(first())">继续记录未完成组</button>':''}
+ ${!a.audit&&a.total&&n<a.total?'<button class="secondary full" onclick="exercise(first())">继续记录未完成组</button>':''}
  <div class="actions bottom">${x.done?'<button class="secondary" onclick="completeDay(false)">撤销打卡</button>':''}<button class="primary grow" onclick="completeDay(true)">${x.done?'保存记录':a.total?'结束并打卡':'完成休息打卡'} ${ic('tick')}</button></div>`)
 }
 function completeDay(v){
  let a=days[day-1]
- if(v&&a.total&&!a.items.some(numDone)){notify('请先勾选实际完成的组');return}
+ if(v&&a.total&&!a.audit&&!a.items.some(numDone)){notify('请先勾选实际完成的组');return}
  cur().done=v;const ok=save();dlg.close();render();notify(!ok?'未保存，请备份':v?'已记录第 '+day+' 天':'已撤销打卡，保留组数记录')
 }
 function record(d){
@@ -3171,7 +3239,7 @@ function clean(o){
  let keep=x&&(x.old===true||(o.rev!==2&&o.rev!==3&&o.rev!==4&&(x.done||anySets(x,legacyPlan(d).items))))
  let older=!keep&&x&&(x.v20===true||(o.rev===2&&(x.done||anySets(x,baseline(d,{v20:true}).items))))
  let preserve=!keep&&!older&&x&&(x.v22===true||(o.rev===3&&legacySession(x)))
- let a=plan(d,{old:!!keep,v20:!!older,v22:!!preserve,cut:x?.cut===true,extra:[3,4].includes(o.rev)?x?.extra:null,coach:x?.coach,style:x?.style,separate:x?.separate===true})
+ let a=plan(d,{old:!!keep,v20:!!older,v22:!!preserve,cut:x?.cut===true,extra:[3,4].includes(o.rev)?x?.extra:null,coach:x?.coach,style:x?.style,audit:x?.audit,separate:x?.separate===true})
  if(b){let m=z.bio[a.d]={};for(let [k,n,u,v,min,max] of metrics)if(Number.isFinite(b[k])&&b[k]>=min&&b[k]<=max)m[k]=b[k]}
  if(x){let m=z.log[a.d]={done:!!x.done,note:String(x.note||'').slice(0,800),feel:String(x.feel||'').slice(0,20)}
  sanitizeCoach(x,m,a)
@@ -3187,7 +3255,7 @@ function showJournal(){
   let x=log(a.d),m=s.bio[a.d]||{},entries=[]
    if(a.total&&prepSummary(a,x))entries.push('<p class="note">热身　'+esc(prepSummary(a,x))+'</p>')
    if(a.separate)entries.push('<p class="micro">训练方式不同 · 仅记录，不用于配重</p>')
-  for(let e of a.items){
+  if(a.audit)entries.push('<p class="auditState">'+auditTotal(a)+'</p>'+auditDetails(a));else for(let e of a.items){
     let sets=[]
     for(let j=0;j<e.n;j++){
       let z=x[e.id+j];if(!z||(!z.ok&&!z.split&&!withDrop(z)&&!z.rep&&!z.kg&&!z.rir))continue
@@ -3204,6 +3272,145 @@ function showJournal(){
  openBox('每日记录',out||'<p class="note">还没有记录。训练时填写第一组数据，或保存一次体测，就能在这里找到。</p>')
 }
 
+
+
+// Entry corrections are local annotations. Keep raw rows and prior flags intact.
+function auditKeys(){return ['press','seat','side','fly','face','rear','cable','core']}
+function auditName(k){return k==='press'?'靠背史密斯推肩':k==='seat'?'无靠背史密斯推肩':DB[k][0]}
+function cleanAudit(obj){
+ if(!obj?.items||typeof obj.items!=='object'||Array.isArray(obj.items))return null
+ const items={}
+ for(const k of auditKeys())if(Object.hasOwn(obj.items,k)){
+  const n=obj.items[k]
+  items[k]=Number.isInteger(n)&&n>=1&&n<=30?n:null
+ }
+ if(!Object.keys(items).length)return null
+ return {items,memo:typeof obj.memo==='string'?obj.memo.slice(0,240):''}
+}
+function auditedCounts(A,ids=auditKeys()){
+ let sets=0,pending=0
+ for(const a of A)if(a.audit)for(const [id,n] of Object.entries(a.audit.items)){
+  if(!ids.includes(id))continue
+  if(n===null)pending++;else sets+=n
+ }
+ return {sets,pending}
+}
+function auditTotal(a){
+ const {sets,pending}=auditedCounts([a])
+ return (sets?'已核 '+sets+' 组':'已记录动作')+(pending?' · '+pending+' 项组数待核':'')
+}
+function auditBrief(a){
+ return Object.entries(a.audit.items).map(([k,n])=>auditName(k)+'　'+(n===null?'已练，组数待核':n+' 组'))
+}
+function auditDetails(a,play=false){
+ return `<div class="auditList">${Object.entries(a.audit.items).map(([k,n])=>`<div>${play?`<button class="auditPlay" onclick="teach(-1,'${k}')" aria-label="看${auditName(k)}示范">${ic('play',11)} ${auditName(k)}</button>`:'<span>'+auditName(k)+'</span>'}<b class="${n?'':'pending'}">${n===null?'组数待核':n+' 组'}</b></div>`).join('')}</div>
+ ${a.audit.memo?'<p class="auditMemo"><b>校对备注</b>　'+esc(a.audit.memo)+'</p>':''}`
+}
+function auditInfo(a){
+ return `<span>${ic('gym')} ${Object.keys(a.audit.items).length} 个动作</span><span>${ic('list')} ${auditTotal(a)}</span>`
+}
+function auditPanel(a,x){
+ return `<section class="card auditPanel"><div class="spread head"><h2>实际训练</h2>${auditButton(a.d,'修改校对')}</div>
+ <div class="auditState">${ic('tick',17)} ${auditTotal(a)}</div>${auditDetails(a,true)}
+ ${prepSummary(a,x)?'<p class="micro">热身　'+esc(prepSummary(a,x))+'</p>':''}
+ <p class="micro">点动作看示范。只统计已核组数，这天不用于配重或加组。${hasPain(x)?'本次有不适，暂停相关动作。':''}</p>
+ <details class="auditRaw"><summary>查看原始打卡</summary><p class="micro">下方是校对前的记录，保留备查，不重复统计。撤销校对可恢复原来的统计和配重设置。</p>
+ ${a.items.map(e=>{let rows=[];for(let i=0;i<e.n;i++){const z=x[e.id+i];if(!z)continue;rows.push([i+1+'组 '+(z.ok?'✓':'未勾'),hasValue(z.kg)?z.kg+' kg':'',hasValue(z.rep)?z.rep+' 次':'',hasValue(z.rir)?'余力 '+z.rir:'',splitText(z)].filter(Boolean).join(' · '))}
+ return rows.length||x.coach?.[e.id]?.paused?'<p><b>'+esc(e.name)+(x.coach?.[e.id]?.paused?' · 已暂停':'')+'</b><br>'+rows.map(esc).join('<br>')+'</p>':''}).join('')}</details>
+ <button class="secondary full bottom" onclick="finish()">${ic('edit',17)} ${x.done?'查看或修改记录':'完成训练并打卡'}</button>${copyDayButton(a.d)}</section>`
+}
+function auditButton(d,label='校对实际动作'){
+ return `<button type="button" class="auditGo" onclick="editAudit(${d})">${ic('edit',15)} ${label} ${ic('right',13)}</button>`
+}
+function mayAudit(a,x){return a?.t===0&&!!(a.audit||x.done||anySets(x,a.items))}
+function editAudit(d){
+ const a=days[d-1],x=log(d)
+ if(!mayAudit(a,x))return
+ const value=a.audit?.items||{}
+ openBox('D'+pad(d)+' · 校对实际动作',`<form id="auditForm" onsubmit="submitAuditForm(event,${d})" novalidate>
+ <p class="note">勾选实际做过的动作。只填写确定的正式组数，记不清就留空。一轮连续降重算 1 组。</p>
+ <details class="auditPaste"><summary>按动作名称快速填入</summary>
+ <p class="micro">用顿号分隔，填入会替换下面的勾选。例如「靠背推肩3组、绳索侧平举、面拉」。填入后请核对下方选项，再保存。</p>
+ <textarea id="auditLine" aria-label="动作清单" rows="2" maxlength="480" placeholder="动作名和组数，可用竖线分隔备注"></textarea>
+ <button class="secondary full" type="button" onclick="readAuditLine()">填入下方清单</button></details>
+ <div class="auditCols"><span>实际做过</span><span>正式组数</span></div>
+ <div class="auditChecks">${auditKeys().map(k=>`<div><label><input type="checkbox" id="auditOn_${k}" ${Object.hasOwn(value,k)?'checked':''} onchange="markAudit('${k}')">${auditName(k)}</label><input aria-label="${auditName(k)}组数" type="text" inputmode="numeric" id="auditN_${k}" placeholder="待核" value="${value[k]||''}" maxlength="8" oninput="toggleAudit('${k}')"></div>`).join('')}</div>
+ <label class="block auditNote">校对备注 · 可选<textarea id="auditMemo" rows="2" placeholder="可写每边挂片、递减顺序或估计范围" maxlength="240">${esc(a.audit?.memo||'')}</textarea></label>
+ <div class="auditConfirm"><b id="auditCount" role="status"></b><p class="micro">只用已核组数更新统计，不用这天推荐配重或加组。原始打卡和笔记保留，可撤销。校对备注随完整备份保存，不进入复制的摘要。</p></div>
+ <button type="submit" class="dark full" id="saveAudit">保存校对</button>
+ ${a.audit?`<button class="secondary full bottom" type="button" onclick="undoAudit(${d})">撤销校对，恢复原统计</button>`:''}</form>`)
+ updateAudit()
+}
+function markAudit(k){
+ if(!$('auditOn_'+k).checked)$('auditN_'+k).value=''
+ updateAudit()
+}
+function toggleAudit(k){
+ if($('auditN_'+k).value.trim())$('auditOn_'+k).checked=true
+ updateAudit()
+}
+function auditNumber(v){
+ v=v.normalize('NFKC').trim()
+ return v===''?null:/^[1-9][0-9]?$/.test(v)&&+v<=30?+v:NaN
+}
+function draftAudit(){
+ const items={}
+ for(const k of auditKeys())if($('auditOn_'+k).checked){
+  const n=auditNumber($('auditN_'+k).value)
+  if(Number.isNaN(n))return {bad:k}
+  items[k]=n
+ }
+ return cleanAudit({items,memo:$('auditMemo').value.trim()})
+}
+function updateAudit(){
+ const r=draftAudit()
+ $('auditCount').textContent=!r?'请选择实际完成的动作':r.bad?auditName(r.bad)+' · 填 1–30 的整数，记不清请留空':auditTotal({audit:r})
+}
+function readAuditLine(){
+ const raw=$('auditLine').value.trim().normalize('NFKC')
+ const [list,note,...extra]=raw.split('|')
+ if(!list||extra.length||(note||'').trim().length>240)return notify('请检查清单，备注限 240 字')
+ const names={press:['靠背推肩','坐姿靠背推肩'],seat:['无靠背推肩','坐姿无靠背推肩','无靠背实力推'],side:['正飞','站姿侧平举','站姿哑铃侧平举'],fly:['反飞','俯身反飞','俯身飞鸟','俯身反向飞鸟'],face:['面拉','坐姿面拉','绳索面拉'],rear:['反向蝴蝶机','蝴蝶机反飞'],cable:['绳索侧平举'],core:['死虫式']}
+ const picked={}
+ for(const t of list.split(/[、,，\n]/).map(v=>v.replace(/\s/g,'')).filter(Boolean)){
+  const m=t.match(/^([^\d]+?)(?:([0-9]+)组)?$/)
+  const key=m&&auditKeys().find(k=>[auditName(k),...names[k]].includes(m[1]))
+  if(!key||Object.hasOwn(picked,key)||Number.isNaN(auditNumber(m[2]||'')))return notify('请核对动作名称和组数。估计范围可记在备注里')
+  picked[key]=auditNumber(m[2]||'')
+ }
+ if(!Object.keys(picked).length)return notify('请先填写动作')
+ for(const k of auditKeys()){
+  $('auditOn_'+k).checked=Object.hasOwn(picked,k)
+  $('auditN_'+k).value=picked[k]||''
+ }
+ if(note?.trim())$('auditMemo').value=note.trim()
+ $('auditLine').value=''
+ document.querySelector('.auditPaste').open=false
+ updateAudit();notify('已填入，请核对后保存')
+}
+function commitAudit(d,next){
+ const x=log(d),a=days[d-1]
+ if(!mayAudit(a,x)||protect)return notify('请先备份并重新打开，再校对')
+ const old=x.audit
+ if(next)x.audit=next;else delete x.audit
+ if(!save()){
+  if(old)x.audit=old;else delete x.audit
+  return notify('保存失败，校对未生效。请先备份')
+ }
+ dlg.close();render()
+ notify(next?'校对已存到本机，原始记录保留':'已恢复原统计与配重设置')
+}
+function submitAuditForm(event,d){
+ event.preventDefault()
+ if($('auditLine').value.trim())return notify('请先点「填入下方清单」，核对后再保存')
+ const r=draftAudit()
+ if(!r)return notify('请先勾选至少一个动作')
+ if(r.bad){$('auditN_'+r.bad).focus();return notify('组数只填确定的整数，估计范围写在备注中')}
+ commitAudit(d,r)
+}
+function undoAudit(d){
+ if(days[d-1]?.audit&&confirm('撤销后，校对内容和校对备注会移除，恢复原始打卡统计和配重设置。继续吗？'))commitAudit(d,null)
+}
 
 readPhone();day=today();render();setupOffline()
 
