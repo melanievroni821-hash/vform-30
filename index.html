@@ -1,0 +1,441 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#f5f6f3"><link rel="manifest" href="./app.webmanifest"><link rel="icon" href="./icon-192.png"><link rel="apple-touch-icon" href="./icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="VFORM"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex, nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; object-src 'none'; form-action 'none'; base-uri 'none'"><title>VFORM · 30 天训练计划</title><style>
+*{box-sizing:border-box}html{--lime:#ccfa50;--ink:#191c1b;--gray:#67706e;--bg:#f4f5f2;--line:#e7eae5;--green:#4e6512;background:var(--bg);color:var(--ink);font:15px/1.5 Arial,"PingFang SC","Microsoft YaHei",sans-serif}body,h1,h2,h3,p{margin:0}button,input,textarea,select{font:inherit;color:inherit}button,summary,select{cursor:pointer}button{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;background:none;padding:0;transition:background .18s,transform .18s;-webkit-tap-highlight-color:transparent}button:active{transform:scale(.98)}button:disabled{opacity:.35;cursor:default}svg{vertical-align:middle;flex:none}button:focus-visible,summary:focus-visible,input:focus,textarea:focus,select:focus{outline:2px solid #789828;outline-offset:2px}
+.wrap{width:min(1160px,92%);margin:auto}header{background:white;border-bottom:1px solid var(--line)}.bar,.row,.spread,nav,.brand,.tabs,.info,.actions,.legend{display:flex;align-items:center;gap:12px}.spread,.bar{justify-content:space-between}.bar{height:76px}.brand{font:italic 1000 26px/1 Arial;letter-spacing:-1.5px;gap:8px}.brand svg{width:37px;height:36px}nav{gap:36px;height:100%}nav button{font-weight:600;color:var(--gray);height:100%;position:relative}nav .on,nav button:hover{color:var(--ink)}nav .on:after{content:'';position:absolute;height:4px;background:#b5eb32;border-radius:4px;width:100%;bottom:0}.avatar,.square,.round,.badge,.mini{display:inline-flex;align-items:center;justify-content:center}.avatar,.round{border-radius:100%;width:36px;height:36px}.avatar{background:#202420;color:var(--lime);font-weight:900;font-size:16px}.round{border:1px solid var(--line);background:white}.round:hover,.secondary:hover,.day:hover,.item:hover,.line:hover{background:#eff3e8}
+main{padding:28px 0 50px}.title{margin:0 0 22px}h1{font-size:28px;letter-spacing:-1px}h2{font-size:20px;letter-spacing:-.5px}h3{font-size:16px}.muted,small{color:var(--gray)}small,.small,.legend{font-size:13px}.sub{font-size:14px;color:var(--gray);margin-top:5px}.grid{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(326px,1fr);gap:22px;align-items:start}.stack{display:grid;gap:20px;min-width:0}.card,.hero{border-radius:21px;overflow:hidden}.card{background:white;border:1px solid #e5e8e2;box-shadow:0 2px 4px #202b1303;padding:23px 25px}.hero{background:#0c0d0e;position:relative;color:white;isolation:isolate;padding:32px 35px;min-height:288px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}.hero:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0d0e0f 0%,#0d0e0ff5 22%,#0d0e0f9a 44%,#0d0e0f0d 76%),url(./athlete.jpg) right 0% top 12% / 76% auto no-repeat}.eyebrow,.tag{display:inline-flex;align-items:center;gap:9px;font-weight:bold;font-size:13px}.eyebrow{color:var(--lime);letter-spacing:.5px}.eyebrow:before{content:'';width:7px;height:7px;background:var(--lime);border-radius:50%}.hero h2{font-size:clamp(34px,3vw,44px);line-height:1.3;margin:14px 0 12px;letter-spacing:-1.6px}.info{color:#e3e4e4;font-size:14px;gap:17px}.info span,.link{display:inline-flex;align-items:center;gap:6px}.cta,.secondary,.primary,.dark{border-radius:12px;padding:12px 19px;font-size:15px;font-weight:700;gap:9px}.cta,.primary{background:var(--lime);color:#10140b}.cta{margin-top:29px;padding:14px 23px;min-width:170px;font-size:16px;justify-content:space-between}.cta:hover,.primary:hover{background:#b8eb38}.secondary{background:#f1f3f0}.dark{background:var(--ink);color:white}.dark:hover{background:#333a35}.dayno{font-weight:800;letter-spacing:-.8px}.dayno b{font-size:21px}.dayno small{font-weight:500;font-size:16px}.badge,.tag{font-size:12px;font-weight:600;padding:4px 10px;background:#f1f3ef;color:#565e59;border-radius:8px}.good{background:#efface;color:#48630c}.bad{background:#fff1df;color:#82401a}.head{margin-bottom:18px}.link{font-size:13px;color:var(--gray);font-weight:500}.link:hover,a{color:#536e08}.item{width:100%;text-align:left;justify-content:flex-start;padding:14px 0;border-top:1px solid var(--line);gap:14px}.item:last-child{padding-bottom:2px}.square{width:50px;height:50px;border-radius:13px;background:#f1f3ef;flex:none}.grow{flex:1;min-width:0}.item b{display:block;font-size:16px}.item small{display:block;margin-top:3px}.item .nums{font-size:14px;font-weight:600;text-align:right}.dim{color:#89908b}.cal{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:20px 0 17px}.day{font-size:14px;font-weight:bold;background:var(--bg);border-radius:10px;height:41px;position:relative}.day.off{background:#eef0fe;color:#636898}.day.checked{background:var(--ink);color:white}.day.current{box-shadow:inset 0 0 0 1.5px #839d44}.day.sel{background:var(--lime);color:var(--ink);box-shadow:none}.day.checked:after{content:'✓';position:absolute;right:3px;top:0px;font-size:10px}.legend{color:var(--gray);gap:16px}.legend span{display:flex;align-items:center;gap:6px;font-size:12px}.dot{width:10px;height:10px;display:inline-block;border-radius:3px}.meter{height:6px;background:#eef1eb;border-radius:6px;overflow:hidden;margin:14px 0 10px}.meter i{display:block;height:100%;background:#a4d327;border-radius:6px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}.stats b{display:block;font-size:26px;letter-spacing:-.9px;line-height:1.4}.stats small{font-size:12px}.full{width:100%}.note{font-size:14px;line-height:1.8;color:#51594f}.tint{background:#f0f6e3;border-color:#dfe9cb}.tint h3{margin-bottom:7px}.bottom{margin-top:18px}.mini{width:28px;height:28px;border-radius:9px;background:var(--bg);font-weight:bold}.tabbar{display:none}footer{padding:20px 0;text-align:center;font-size:12px;color:#737b73}
+details{border-top:1px solid var(--line);padding:17px 0}details:first-child{border:0}summary{font-weight:700;list-style:none;display:flex;align-items:center;gap:12px}summary::-webkit-details-marker{display:none}summary:after{content:'+';font-size:22px;margin-left:auto;color:#727972;font-weight:400}details[open]>summary:after{content:'−'}.prose p,.prose a{display:block;margin:13px 0;font-size:15px;color:#424b42;line-height:1.85}.prose a{color:#4b6409}
+.cycles{display:grid;grid-template-columns:1fr 1fr;gap:17px}.line{display:flex;text-align:left;width:100%;justify-content:flex-start;gap:12px;padding:13px 0;border-top:1px solid var(--line);font-size:14px}.line .num{font-family:Arial;font-size:16px;font-weight:800}.line small{font-size:12px}.line.active .num{background:var(--lime);border-radius:6px}.line .num{padding:4px}.line .grow b{display:block}.tabs{gap:5px;flex-wrap:wrap;margin:18px 0}.tabs button{padding:7px 12px;background:#f2f4f1;border-radius:20px;color:var(--gray);font-size:14px}.tabs .on{background:var(--ink);color:white}.chart{width:100%;height:auto;display:block}.metricValue{font-size:33px;line-height:1.3;font-weight:bold}.box{padding:13px 16px;border-radius:12px;background:#f5f7f3;margin:14px 0}.week{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.week div{display:grid;gap:5px;text-align:center;border-right:1px solid var(--line)}.week div:last-child{border:0}
+dialog{border:0;border-radius:22px;padding:0;color:var(--ink);width:min(94%,550px);max-height:91dvh;overflow:auto;overscroll-behavior:contain}dialog::backdrop{background:#10141188;backdrop-filter:blur(4px)}body:has(dialog[open]){overflow:hidden}.modal{padding:22px 25px}.modal .actions{justify-content:flex-end;flex-wrap:wrap}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px 12px;margin:16px 0}.formgrid label,label.block{display:grid;gap:6px;font-size:13px;color:#505852}input,textarea,select{min-width:0;max-width:100%;width:100%;background:#f8f9f7;border:1px solid #dde2d9;border-radius:10px;padding:11px 9px;font-size:16px}textarea{resize:vertical}.block{margin:16px 0}.reps{display:grid;grid-template-columns:25px 1fr 1fr 1fr 45px;align-items:center;gap:8px;margin:8px 0;text-align:center}.reps input{text-align:center;padding:9px 2px}.reps input::-webkit-inner-spin-button{appearance:none}.check{width:43px;height:43px;border-radius:12px;background:#eef0ed;color:#828a82}.ok .check{background:var(--lime);color:var(--ink)}.ok input{background:#f4fae6}.ticker{background:#222820;color:white;padding:13px 14px;position:sticky;bottom:0;font-size:14px;gap:7px;z-index:2}.ticker b{font-size:22px;color:var(--lime);font-variant-numeric:tabular-nums}.ticker button{padding:6px 10px;border:1px solid #ffffff55;border-radius:8px}.toast{position:fixed;z-index:100;padding:12px 20px;border-radius:14px;background:#222;color:white;left:50%;transform:translateX(-50%);width:max-content;max-width:88vw;bottom:90px;box-shadow:0 8px 24px #2222}.warn{color:#944211;background:#fff3dd;text-align:center;padding:8px;font-size:13px}#clock:empty,.toast:empty,.warn:empty{display:none}.nowrap{white-space:nowrap}
+@media(max-width:985px){.wrap{width:94%}nav{gap:19px}.grid{gap:16px;grid-template-columns:minmax(0,1.7fr) minmax(295px,1fr)}.card{padding:19px}.hero{padding:24px;min-height:257px}.hero:before{background-size:cover,cover;background-position:center,center top}.info{gap:10px}.item{gap:9px}.cal{gap:6px}.day{height:36px}.cycles{grid-template-columns:1fr}.brand{font-size:22px}}
+@media(max-width:765px){.wrap{width:calc(100% - 32px);max-width:580px}.grid{grid-template-columns:1fr}.stack{gap:15px}.bar{height:59px}.brand{font-size:21px}.brand svg{width:30px;height:30px}.avatar,.round{width:33px;height:33px}nav{position:fixed;bottom:0;left:0;right:0;background:white;z-index:8;height:calc(65px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);border-top:1px solid var(--line);gap:0;box-shadow:0 -4px 18px #2221}nav button{width:25%;flex-direction:column;font-size:12px;gap:4px}nav .on:after{width:34px;top:0;height:3px}main{padding:18px 0 95px}h1{font-size:22px}h2{font-size:18px}.title{margin-bottom:15px}.hero{min-height:228px;border-radius:18px;padding:22px}.hero h2{font-size:30px;margin:11px 0}.cta{margin-top:25px;font-size:14px;min-width:143px;padding:12px 17px}.info,.eyebrow{font-size:12px}.info{gap:12px}.info svg{width:15px}.hero:before{background-size:cover,auto 100%;background-position:center,right -48px top}.tabbar{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.tabbar button{background:white;border:1px solid var(--line);border-radius:10px;padding:10px 0;font-size:13px;gap:5px}.tabbar .on{background:#1c201e;color:#fff}.tabbar .on b{color:var(--lime)}.card{border-radius:17px;padding:17px}.item{gap:10px;padding:13px 0}.item b{font-size:14px}.item small,.item .nums{font-size:12px}.square{width:41px;height:44px;border-radius:11px}.square svg{width:36px}.item>svg{width:14px}.head{margin-bottom:14px}.title .row{gap:6px}.title .dayno b{font-size:17px}.title .dayno small{font-size:13px}.modal{padding:18px}.stats b{font-size:23px}.title .primary{font-size:13px;padding:10px 12px}dialog{margin:auto auto 0;width:100%;border-radius:20px 20px 0 0;padding-bottom:env(safe-area-inset-bottom)}.reps{gap:5px}.line{gap:8px}.tabs button{font-size:13px;padding:6px 10px}.dateFull{display:none}.prose p{font-size:14px}}
+@media(max-width:390px){.wrap{width:calc(100% - 24px)}.card{padding:14px}.info{gap:9px}.item{gap:6px}.square{width:36px}.item b{font-size:13px}.item small{font-size:11px}.title h1{font-size:20px}.hero{padding:18px}.hero h2{font-size:26px}.line .badge{padding:4px}.tabs{gap:4px}.title .row{gap:4px}}
+@media print{header,footer,.title button,.tabs button:not(.on),button.primary,dialog,.toast,.tabbar{display:none!important}.grid,.stack,.cycles{display:block}.card{break-inside:avoid;margin:10px 0}.prose{break-inside:auto}.wrap{width:100%}html{background:white}main{padding:0}.line{padding:6px}.cycles .card{padding:8px}.hero{color:black;min-height:100px}.cta{display:none}.hero:before{display:none}}
+@media(max-width:765px){.title .secondary{white-space:nowrap;padding:10px 12px;font-size:13px}.title .sub{font-size:12px}.title .secondary svg{display:none}.title .sep{display:none}.modal .actions .secondary{white-space:nowrap}.ticker{padding-bottom:max(12px,env(safe-area-inset-bottom))}}
+#storeHint,#nowSaved{white-space:nowrap;display:inline-flex;gap:5px;align-items:center;padding:6px 9px;font-size:13px;font-weight:600;border-radius:20px}.safe{color:#35652c;background:#ebf7e6}.unsafe{color:#953009;background:#ffe9cd}#storeHint:before,#nowSaved:before{content:'';width:7px;height:7px;background:currentColor;border-radius:7px}.backup{font-size:14px;font-weight:600}
+#dlg[open]{display:flex;flex-direction:column;overflow:hidden;max-height:92vh;max-height:92dvh}
+#panel{min-height:0;overflow:auto;overscroll-behavior:contain}#clock{flex:none}
+#panel .modal{padding-top:0}
+#panel .modal>.head{position:sticky;top:0;z-index:5;min-height:60px;background:white;border-bottom:1px solid var(--line);padding:9px 0;margin:0 -1px 15px;gap:6px}
+#panel .modal>.head h2{line-height:1.35;flex:1}
+.past p{overflow-wrap:anywhere;white-space:pre-wrap}p.note,.prose p,.prose a{font-size:16px}.small,small,.link,.badge,.item small,.item .nums small,.item .nums,.line small,.tag,.tabs button,.tabbar button,.title .sub,.formgrid label,label.block{font-size:14px}.item b{font-size:16px}.line{font-size:15px}
+@media(max-width:765px){.bar .row{gap:11px}.item .nums{white-space:nowrap}.title .sub{font-size:13px}.hero .info{font-size:14px}.title>.row{gap:7px}.item{gap:7px}.item small,.item .nums small{font-size:13px}.reps input{min-height:47px}.check{height:46px}.item b{font-size:15px}.modal .head h2{font-size:18px}.card .line .badge{padding:5px}.hero .cta{justify-content:center;gap:12px}.tabbar button{padding:12px 0}.legend{gap:12px}.cta{font-size:16px}.card .row{gap:7px}nav button{font-size:14px}.stats b{font-size:24px}.item b{overflow-wrap:anywhere}.item .nums{font-size:14px}.hero:before{background-image:linear-gradient(90deg,#0d0e0f 0%,#0d0e0fe5 22%,#0d0e0f9a 48%,#0d0e0f0d 90%),url(./athlete.jpg)}}
+@media(max-width:375px){.item .square{width:32px}.item .square svg{width:31px}.title .row{gap:5px}.line{gap:5px}.item .nums{font-size:13px}.item small,.item .nums small,.muted.small,.hero .info,.tabbar button,.line small{font-size:13px}.bar .row{gap:7px}.legend span{font-size:12px}.stats small{font-size:13px}.item b{font-size:14px}nav button{font-size:13px}.reps{font-size:13px}.hero h2{font-size:27px}.hero:before{background-position:center,right -70px top}.title .row .dayno{gap:2px}}
+@media(max-width:345px){.item .square{display:none}.item .nums{font-size:12px}.title .muted.small{font-size:12px}.title h1{font-size:18px}.grid{gap:9px}.card{padding:13px}.hero .info{font-size:12px}.hero{padding:13px}.card .row{gap:5px}.item b{font-size:14px}.legend{gap:7px}.stats small{font-size:12px}.head .link{font-size:12px}.tabbar button{font-size:12px}.line .badge{font-size:12px}.modal{padding:14px}.modal .head h2{font-size:16px}.muted{font-size:12px}.brand{font-size:19px}}
+@media(display-mode:standalone){header{padding-top:env(safe-area-inset-top)}}
+
+</style></head><body><header><div class="wrap bar"><button class="brand" onclick="go(0,today())" aria-label="返回今日"><svg viewBox="0 0 40 38"><rect x="0" y="0" width="40" height="38" rx="11" fill="#181c19"/><path d="M5 9h8l5 13L27 9h8L20 30h-5Z" fill="#ccfa50"/><path d="M17 9h6l-4 6Z" fill="#ccfa50"/></svg>VFORM</button><nav id="nav"></nav><div class="row"><button id="storeHint" onclick="transfer()">本机记录</button><button class="backup" onclick="transfer()">备份</button><button class="round" id="gear" onclick="settings()" aria-label="计划设置"></button></div></div></header><div id="warn" class="warn"></div><main class="wrap"><div id="app"></div><footer>VFORM　/　本机保存　·　<span id="offlineHint">检查离线状态…</span></footer></main><dialog id="dlg"><div id="panel"></div><div id="clock"></div></dialog><div id="toast" class="toast" role="status"></div><input hidden type="file" accept=".json" id="upload"><script>
+const DB={
+press:['史密斯推肩','三角肌前束、中束','8–12',120,'靠背接近直立，调好安全限位。双脚踩稳，肋骨收好，前臂接近竖直。在肩部舒服的范围内下放，再向上推，避免用腰顶起。','坐姿器械推肩','press'],
+side:['哑铃侧平举','三角肌中束','12–18',75,'微微前倾，肘微屈并保持角度。双臂在身体稍前方展开，肘带着手到接近肩高，缓慢回落。耸肩或甩起来就减重。','侧平举机','side'],
+cable:['单臂绳索侧平举','三角肌中束','12–18',60,'滑轮放低，另一手扶架，用离滑轮远的手握把。躯干稳定，向侧前方抬起，不要借力侧摆。先弱侧，再用强侧匹配次数。','单臂哑铃侧平举','side',1],
+rear:['反向蝴蝶机飞鸟','三角肌后束','12–18',75,'胸贴垫，握把调至肩高附近，双肘微屈向两侧打开。上臂与躯干大致齐平即可，回程控制住，不用力夹肩胛。','上斜凳俯卧哑铃反向飞鸟','rear'],
+core:['仰卧死虫式','核心抗伸展','6–10',45,'呼气收紧腹部，腰背轻贴垫面。缓慢伸出对侧手脚，腰开始拱起前就收回。左右各完成规定次数算一组。','仰卧交替点地','core',1],
+pull:['引体向上','背阔肌、肱二头肌','5–8',150,'正握略宽于肩，手臂伸展到舒适位置。肘向下拉，避免蹬腿和伸脖子。达不到下限时用辅助机，记下辅助重量。','辅助引体向上或中立握下拉','pull'],
+row:['单臂哑铃划船','背阔肌、中背','8–12',100,'用空手撑稳长凳，背部保持自然，肘往髋部拉。控制放下，允许肩胛前伸，不借转体完成。','胸托单臂划船','row',1],
+lat:['宽握高位下拉','背阔肌','10–12',100,'握距略宽于肩，腿垫压稳，身体微微后倾。肘往下带，拉至上胸附近，再有控制地伸展。避免颈后下拉。','中立握高位下拉','pull'],
+straight:['绳索直臂下压','背阔肌','12–15',75,'髋部略向后，肘微屈且角度固定。上臂画弧到大腿旁，再缓慢回到头前，不用躯干压绳。','器械直臂下拉','row'],
+curl:['哑铃交替弯举','肱二头肌','10–15',75,'上臂稳定，向上弯举时逐渐转至掌心向上。全程控制下放，避免挺腰摆动。','单臂绳索弯举','curl',1],
+hammer:['哑铃锤式弯举','肱肌、肱桡肌','10–15',75,'掌心相对，双臂同时弯举，手腕保持正直。放下到接近伸直，全程避免向前送肘。','绳索锤式弯举','curl'],
+bench:['杠铃卧推','胸大肌、肱三头肌','6–10',150,'设置保护杆或请人保护。脚踩稳，肩胛稳定贴凳，手腕对齐前臂。杠铃缓降到胸中下部附近，再平稳推起，不弹胸。独练无保护时用器械。','坐姿器械推胸','bench'],
+incline:['上斜哑铃卧推','上胸','8–12',120,'凳面约 30°，肩胛靠稳，哑铃缓降至上胸两侧，前臂接近竖直。向上推稳，避免两只哑铃相撞。','上斜器械推胸','bench'],
+machine:['器械推胸','胸大肌','10–15',90,'调座高让握把对齐胸部，肩背贴垫。向前推到手臂接近伸直，回程不要让肩头被拉到前方。','俯卧撑','press'],
+dip:['辅助双杠臂屈伸','胸下部、肱三头肌','8–12',120,'用足够辅助，躯干稍前倾，肘朝斜后方。只降到肩前侧舒适的深度，再撑回。肩前不适就停止，恢复无痛后优先改器械推胸。','器械推胸','dip'],
+tri:['绳索下压','肱三头肌','10–15',75,'肘靠近身体两侧，保持上臂稳定。向下伸肘，绳尾略分开，慢慢收回，不靠肩部摆动。','直杆下压','curl'],
+leg:['坐姿腿举','股四头肌、臀肌','10–15',120,'调好安全挡位。脚与肩同宽，膝盖朝脚尖方向。下放到骨盆仍贴垫的位置，整脚掌发力，伸膝时别猛锁。','高脚杯深蹲','leg'],
+flex:['坐姿腿弯举','大腿后侧','10–15',90,'膝关节对齐机器转轴，靠垫压稳大腿。脚跟向后下方卷，停顿再慢慢放回，臀部保持贴垫。','俯卧腿弯举','leg'],
+hip:['哑铃罗马尼亚硬拉','臀肌、腘绳肌','8–12',120,'轻重量开始，膝微屈，髋向后推，哑铃沿腿下行。大腿后侧有拉伸且背部仍稳定时站起。动作不熟先做臀桥。','自重臀桥','row'],
+calf:['站姿提踵','小腿','12–18',60,'手扶固定物，双脚平行。缓慢抬起脚跟，顶端停一下，再慢慢回落，避免弹震。','坐姿提踵','side']
+}
+const phases=['复训适应','逐步加量','稳步进阶','复测回顾']
+const coaching=['先选能稳稳做到次数下限、还能再做 3–4 次的重量。前两轮只熟悉节奏，不试以前的极限。','先适应增加的组数。每组还留 2–3 次余力，动作稳定后再逐组加 1 次。','大部分组保留 2 次余力。连续两次同一动作都做到次数上限且姿势稳定，下一次再加最小一档。','用熟悉的重量和动作幅度对比，保留 2–3 次余力，不测极限。记录晨重、腰围和肩围，回看本月表现。']
+const pad=n=>String(n).padStart(2,'0')
+function iso(d=new Date()){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function shift(s,n){let d=new Date(s+'T12:00:00');d.setDate(d.getDate()+n);return iso(d)}
+function dayAt(start){return Math.round((Date.parse(iso())-Date.parse(start))/86400000)+1}
+function plan(d){
+ let r=Math.ceil(d/4),t=(d-1)%4,p=d<=8?0:d<=16?1:d<=28?2:3,legs=t===2&&r%2===1
+ let items=[]
+ function add(id,...ns){let n=ns[p];if(!n)return;let [name,muscle,reps,rest,tip,alt,icon,each]=DB[id];items.push({id,name,muscle,reps,rest,tip,alt,icon,each:each?'每侧':'',n,range:reps.split('–').map(Number)})}
+ if(t===0){add('press',2,2,2,2);add('side',2,3,3,3);add('cable',1,1,2,1);add('rear',1,2,2,2);add('core',2,2,2,2)}
+ if(t===1){add('pull',2,2,3,2);add('row',2,2,3,2);add('lat',1,2,1,2);add('straight',0,1,1,1);add('curl',1,2,2,2);add('hammer',1,1,1,1)}
+ if(t===2){add('bench',2,2,3);add('incline',1,2,2);add(r%2===0&&p?'dip':'machine',1,1,1);if(legs){add('leg',2,3,3);add('hip',0,1,2);add('flex',1,2,2);add('calf',1,1,2)}add('tri',1,2,3)}
+ let total=items.reduce((a,e)=>a+e.n,0)
+ let title=['肩部 + 核心','背部 + 二头',legs?'胸部 + 腿 + 三头':'胸部 + 三头','休息恢复'][t]
+ let focus=['肩宽优先，兼顾后束与核心稳定','先练背宽，再做划船和弯举',legs?'保留卧推，兼顾腿前侧与后侧':'练好卧推，补足三头训练','给肌肉留出恢复时间'][t]
+ return {d,r,t,p,legs,title,focus,total,items,phase:phases[p],rir:['3–4','2–3','2','2–3'][p],min:total?Math.round((12+total*2.9)/5)*5:0,short:['肩','背',legs?'胸腿':'胸','休'][t]}
+}
+const days=Array.from({length:30},(_,i)=>plan(i+1))
+const restTasks=[['轻松活动','可选散步 20–30 分钟，以能轻松交谈为准。想完全休息也可以。'],['恢复检查','试着抬手、屈肘和坐下起身。若酸痛影响动作或关节疼，先延后训练，不把两天的量挤到一天。'],['饮食和复盘','照常吃够蛋白质和主食，留足睡眠时间。回看本轮重量、次数与疼痛记录，决定下轮是否维持组数。']]
+const warm='先快走或骑车 5–10 分钟，活动今天要练的关节。首个复合动作从空杆或轻阻力起，逐步加重热身 2–3 组，练腿前再热身。热身组不计入下表。'
+const safety='适用于没有训练禁忌的健康成年人。出现关节刺痛就停下该动作，持续疼痛需评估。若有胸痛、晕厥或明显异常气短，停止训练并及时急诊就医。有伤病、慢性病或饮食限制时先咨询专业人员。'
+const metrics=[['weight','晨起体重','kg',null,20,300],['muscle','肌肉量','kg',null,5,200],['fat','体脂率','%',null,2,75],['waist','腰围','cm',null,30,220],['shoulder','肩围','cm',null,40,250],['protein','饮食蛋白质','g',null,0,500]]
+const guide=[
+['01','开始训练前',[
+'从第一天开始，先练肩和核心，再练背和二头，第三天练胸和三头，部分轮次加练腿。第四天恢复。可在设置里修改开始日期。',
+'每组完成后点勾，自动开始休息计时。重量、次数和笔记可随时填写，本机自动保存。每次力竭前留几次余力，首次先用轻重量。',warm,safety]],
+['02','这个月看什么',[
+'计划共 23 次力量训练、7 次恢复。优先让肩和背的动作稳定下来。第 1、2 天记录推肩、侧平举、引体的重量和次数。第 29、30 天用相同器械、动作幅度和相近余力对比首组，卧推比较第 3 和 27 天。',
+'本月小目标是其中至少两个动作同重多做 1–2 次，或同次数下小幅加重。辅助引体要看相同次数下所需的辅助是否减少。疼痛或恢复不佳时，优先调整计划。',
+'每周同一早晨测一次腰围和肩围。自然呼气后在固定位置水平绕腰，肩围绕过两侧三角肌最宽处，手臂放松，请同一个人帮忙。第 1、15、30 天同光线拍正面与背面，照片自己保留即可。']],
+['03','为什么这样排三分化',[
+'每轮先练肩，再练背，第三天练胸，第四天恢复。肩部和胸部推举中间隔一天。史密斯推肩先做，随后用微前倾哑铃侧平举和单臂绳索侧平举练中束，再用反向飞鸟练后束。推肩和卧推都会用到前束，这个月先去掉杠铃片前举。',
+'引体向上和下拉练背宽，单臂划船补充水平拉。背日最后加入弯举和锤式弯举，胸日留绳索下压给三头。上斜卧推保留约 30°。器械推胸和辅助双杠轮换，控制重复推举量。',
+'腿部安排在第 3、11、19、27 天。优先上身意味着腿部刺激频率低于均衡增肌方案。第 17–28 天每 4 天直接练肩 9 组（其中侧平举 5 组）、背 8 组、胸 6 组，折合每周约 15.8、14、10.5 组，不重复算复合动作的协同肌。这是恢复良好时的安排。[1]']],
+['04','选重量、进阶和减量',[
+'停练后恢复训练，先降低训练量。RIR 是做完还能规范完成的次数。首轮例如推肩 8–12 次，做到第 8 次还能轻松做 3–4 次就合适。动作走形或达不到下限，下一组降一档。不要直接套用停练前的重量。[1][2]',
+...coaching.map((s,i)=>['第 1–8 天 · ','第 9–16 天 · ','第 17–28 天 · ','第 29–30 天 · '][i]+s),
+'连续两次表现下降，或酸痛影响下次训练，就把接下来一轮的工作组减约三分之一，留 3–4 次余力，必要时多休一天。动作间可多休，呼吸、姿势恢复后再开始。每侧动作两边做完再计一组。[7]',warm,safety]],
+['05','饮食与恢复',[
+'体测报告的基础代谢和全天能量消耗不同。增肌期可从能保持体重稳定的食量出发，根据两周的晨重和围度变化小幅调整。[4][8]',
+'健康成年人的增肌期饮食，可参考每日每公斤体重 1.6–2.0 g 蛋白质，分散到几餐。训练日和休息日都要吃够。存在饮食限制或慢性病时请先咨询专业人员。[3][4]']],
+['06','如何读趋势报告',[
+'每周至少记录 3 次晨重，尽量同一台秤、起床如厕后、早餐前测量。体成分复测遵循设备说明，保持同一时段、相似饮水和进食条件，避开刚训练后。不同设备或水分变化会影响读数。[5][6]',
+'每个点都是一次记录。起点来自本机选填的档案，不计入晨重周均。肩围、腰围同时记录才计算肩腰比。每 7 天一段，满 3 次晨重才计算该段均值，第 29–30 天单独保留。',
+'若体重微升、腰围基本稳定、侧平举或引体表现提高，可以保持当前节奏。若仅体脂秤的肌肉量突然跳升，先复测再判断。']]
+]
+const sources=[
+['ACSM 2026 · 健康成人抗阻训练立场声明','https://pubmed.ncbi.nlm.nih.gov/41843416/'],
+['NSCA / CSCCa · 停练后恢复训练共识','https://www.nsca.com/about-us/position-statements/safe-return-to-training/'],
+['Morton 等 · 蛋白质与抗阻训练荟萃分析','https://pubmed.ncbi.nlm.nih.gov/28698222/'],
+['Iraki 等 · 增肌期营养综述','https://pmc.ncbi.nlm.nih.gov/articles/PMC6680710/'],
+['Frija-Masson 等 · 家用体脂秤准确性研究','https://pubmed.ncbi.nlm.nih.gov/33929337/'],
+['InBody · 体成分测试条件示例','https://inbodyusa.com/wp-content/uploads/Preparatory-Steps-Flyer_v1.2_no-bleed.pdf'],
+['Singer 等 · 组间休息与增肌系统综述','https://pubmed.ncbi.nlm.nih.gov/39205815/'],
+['Helms 等 · 热量盈余与力量及皮褶变化','https://pubmed.ncbi.nlm.nih.gov/37914977/'],
+['Mayo Clinic · 热身、技术与训练安全','https://www.mayoclinic.org/healthy-lifestyle/fitness/in-depth/weight-training/art-20045842']]
+function series(s,k){return days.flatMap(({d})=>{let x=(s.bio[d]||{})[k];return x!=null&&x!==''?[[d,Number(x)]]:[]})}
+function weeks(s){return [0,1,2,3].map(i=>{let data=series(s,'weight').filter(([d])=>d>i*7&&d<=i*7+7);return {count:data.length,avg:data.length>=3?(data.reduce((a,b)=>a+b[1],0)/data.length).toFixed(2):''}})}
+function advice(s){
+ let stats=weeks(s),i=3;while(i>0&&!stats[i].avg)i--
+ if(!i||!stats[i-1].avg)return '相邻两周各记满 3 次晨重后，这里会比较周均值。再结合腰围和力量变化判断。'
+ let delta=+(stats[i].avg-stats[i-1].avg).toFixed(2)
+ return '第 '+(i+1)+' 周比上周均重'+(delta===0?'持平。':(delta>0?'增加 ':'减少 ')+Math.abs(delta)+' kg。')+'恢复训练前期体重易波动，建议结合围度与动作表现观察。'
+}
+function liftHistory(s,id,before=31){let a=[];for(let {d,items} of days){if(d>=before)break;let e=items.find(e=>e.id===id);if(!e)continue;let x=s.log[d]||{},z=x[id+'0'];if(z&&z.ok&&z.rep)a.push({d,text:(z.kg!==''&&z.kg!=null?z.kg+' kg × ':'')+z.rep+' 次'+(z.rir!==''&&z.rir!=null?' · RIR '+z.rir:'')})}return a}
+function summary(s){let sets=0,done=0,rest=0;for(let a of days){let x=s.log[a.d]||{};if(x.done)a.total?done++:rest++;for(let e of a.items)for(let j=0;j<e.n;j++)if((x[e.id+j]||{}).ok)sets++}return {done,rest,sets}}
+function initial(){return {v:1,start:iso(),log:{},bio:{}}}
+
+const $=id=>document.getElementById(id)
+const paths={
+gym:'M3 8v8m3-11v14M1 10v4m5-2h12m3-4v8m-3-11v14m5-9v4',
+cal:'M4 5h16a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1M7 3v4m10-4v4M3 10h18M7 14h1m4 0h1m4 0h.1M7 17h1m4 0h1',
+chart:'M3 3v17h18M7 15l4-5 4 2 6-8M16 4h5v5',
+book:'M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14',
+gear:'M3 7h10m4 0h4M3 17h4m4 0h10M17 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0M11 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
+right:'M9 5l7 7-7 7',left:'M15 5l-7 7 7 7',arrow:'M3 12h17m-7-7 7 7-7 7',time:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 6v6l4 2',
+list:'M3 5h2m4 0h12M3 12h2m4 0h12M3 19h2m4 0h12',plus:'M5 12h14M12 5v14',x:'M6 6l12 12M18 6 6 18',tick:'M4 12l5 5L20 6',target:'M21 12a9 9 0 1 1-9-9M17 12a5 5 0 1 1-5-5m0 5 9-9m-4 0v4h4',play:'M6 4v16l13-8Z',edit:'M4 16l12-12 4 4L8 20H4zM13 7l4 4',moon:'M19 16A9 9 0 0 1 8 4a9 9 0 1 0 11 12Z'}
+const ic=(k,w=18)=>'<svg width="'+w+'" height="'+w+'" viewBox="0 0 24 24" fill="'+(k==='play'?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+paths[k]+'"/></svg>'
+function fig(k){
+ const pose={press:'M17 19L9 18 9 9M27 19l8-1V9M5 8h34M6 5v6M38 5v6',side:'M18 18 9 15 4 16m22 2 9-3 5 1M3 13l2 6m36-6-2 6',rear:'M17 19 8 20 5 16m22 3 9 1 3-4M4 8v23M40 8v23',pull:'M17 18 12 13 9 5m18 13 5-5 3-8M4 4h36',curl:'M17 18l-4 9-6-7m20-2 4 9 6-7M4 22l6-4m24 0 6 4',dip:'M17 18l-6 5 2 8m14-13 6 5-2 8M4 31h10M30 31h10'}
+ let str=pose[k]?'<circle cx="22" cy="11" r="3.7" fill="#2d342e"/><path fill="#2d342e" d="M16 18Q22 14 28 18L25 29H19Z"/><path d="M19 29l-2 10m8-10 2 10'+pose[k]+'"/><path stroke="#9aca25" stroke-width="4" d="M16 19l2-1m8 0 2 1"/>':'<path d="'+({row:'M4 34h17m-14 0v5m12-5v5M13 30l3-13 13 5 4 16M29 22l-7 9m0-13 1 9M19 27h8',bench:'M4 31h24m-21 0v7m16-7v7M11 27h17l7 11M15 26V11m6 15 1-15M5 10h27M6 7v6m25-6v6',core:'M3 36h38M11 30h13l2-13h11M13 30l5-17m2 17 14-5m-11 5 16 1',leg:'M4 17l7 16h16M11 33v5M8 16l7 13 9-7 9 5M15 29l9-2 9-11M29 10l11 12'}[k])+'"/><circle cx="'+(k==='row'?10:6)+'" cy="'+(k==='row'?14:k==='leg'?11:26)+'" r="3" fill="#2d342e"/><path stroke="#9aca25" stroke-width="4" d="'+(k==='row'?'M17 17l6 2':k==='leg'?'M16 28l7-5':'M12 27h7')+'"/>'
+ return '<svg viewBox="0 0 44 44" width="40" height="40" stroke="#2d342e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none">'+str+'</svg>'
+}
+const key='vf30.phone.v1', dlg=$('dlg'),storeHint=$('storeHint')
+const offlineHint=$('offlineHint'),banner=$('warn')
+const profileFields=[['age','年龄','岁',18,100],['height','身高','cm',100,250],['weight','初始体重','kg',20,300],['fat','体脂率','%',2,75],['muscle','肌肉量','kg',5,200],['bmr','基础代谢','kcal/天',500,6000],['bodyProtein','体内蛋白质','kg',1,60],['goal','肌肉量目标','kg',5,200]]
+const valCopy=a=>JSON.parse(JSON.stringify(a))
+let s=initial(),memoryOnly=false,protect=false,lastSnapshot=null,timerSave=0,stamp=0
+const noDisk='无法写入本机。请先到「备份」复制记录，避免退出后丢失。'
+function setState(ok,msg){
+ storeHint.textContent=msg;storeHint.className=ok?'safe':'unsafe'
+ if($('nowSaved')){$('nowSaved').textContent=msg;$('nowSaved').className=ok?'safe':'unsafe'}
+}
+function readProfile(src){
+ let out={}
+ for(let [k,n,u,lo,hi] of profileFields){
+  let v=src?.[k];if(v==null||v==='')continue
+  if(!Number.isFinite(v)||v<lo||v>hi)throw new Error(n)
+  out[k]=v
+ }
+ if(out.muscle&&out.weight&&out.muscle>=out.weight)throw Error('肌肉量')
+ return out
+}
+function setMetrics(){for(let i=0;i<3;i++)metrics[i][3]=s.profile?.[metrics[i][0]]??null}
+function updateState(){
+ if(!protect&&!memoryOnly){setState(true,'已存本机');banner.textContent=''}
+ if(protect){setState(false,'需备份');banner.textContent='检测到其他页面的修改或旧记录异常。已停止覆盖。请复制备份，关闭其他页面后重新打开。'}
+ if(memoryOnly){setState(false,'未保存');banner.textContent=noDisk}
+}
+function readPhone(){
+ try{lastSnapshot=localStorage.getItem(key)}
+ catch{memoryOnly=true;updateState();return}
+ if(lastSnapshot){
+  try{s=clean(JSON.parse(lastSnapshot));setMetrics()}
+  catch{protect=true}
+ }else save()
+ updateState()
+}
+function save(){
+ if(protect){updateState();return false}
+ try{
+  if(localStorage.getItem(key)!==lastSnapshot){protect=true;updateState();return false}
+  const raw=JSON.stringify(s)
+  localStorage.setItem(key,raw)
+  lastSnapshot=raw;memoryOnly=false;stamp=Date.now()
+  clearTimeout(timerSave);setState(true,'已存本机');banner.textContent=''
+  return true
+ }catch{memoryOnly=true;updateState();return false}
+}
+addEventListener('storage',ev=>{
+ if(ev.key!==key||ev.newValue===lastSnapshot)return
+ if(!dlg.open&&!memoryOnly&&!protect&&ev.newValue){
+  try{let state=clean(JSON.parse(ev.newValue));lastSnapshot=ev.newValue;s=state;setMetrics();render();return}catch{}
+ }
+ protect=true;updateState()
+})
+if(!dlg.showModal){
+ dlg.showModal=function(){dlg.setAttribute('open','');dlg.style.cssText='position:fixed;inset:0;z-index:120;box-shadow:0 0 0 200vh rgba(0,0,0,.5)'}
+ dlg.close=function(){dlg.removeAttribute('open');dlg.style.cssText='';dlg.onclose?.()}
+}
+function setupOffline(){
+ const show=t=>{offlineHint.textContent=t;if($('offStatus'))$('offStatus').textContent=t}
+ if(!('serviceWorker' in navigator)||!isSecureContext){show('此环境需要联网打开');return}
+ show('准备离线页面…')
+ navigator.serviceWorker.register('./sw.js',{scope:'./'}).then(()=>navigator.serviceWorker.ready).then(()=>show('离线页面已就绪')).catch(()=>show('此环境需要联网打开'))
+ setTimeout(()=>{if(offlineHint.textContent==='准备离线页面…')show('离线页面尚未就绪')},16000)
+}
+function profileCard(){
+ const p=s.profile||{},lines=profileFields.filter(([k])=>p[k]!=null).map(([k,n,u])=>[n,p[k]+' '+u])
+ if(p.weight&&p.height)lines.push(['BMI',(p.weight/(p.height/100)**2).toFixed(1)])
+ if(p.weight&&p.fat)lines.push(['估算去脂体重',(p.weight*(1-p.fat/100)).toFixed(1)+' kg'])
+ return '<section class="card"><div class="spread"><h2>起始档案</h2><button class="link" onclick="profileBox()">编辑</button></div>'+(lines.length?lines.map(([n,v])=>'<div class="spread bottom"><span class="muted">'+n+'</span><b>'+v+'</b></div>').join(''):'<p class="note bottom">未设置。可选填起始体测，和之后每一天比较。</p>')+'<button class="secondary full bottom" onclick="profileBox()">填写起始数据</button></section>'
+}
+function profileBox(){
+ openBox('起始档案',`<p class="note">选填，仅保存在本机，作为趋势图的起点。日常体测请用「记录身体数据」。</p><form id="profile"><div class="formgrid">${profileFields.map(([k,n,u,lo,hi])=>`<label>${n}（${u}）<input type="number" step="${k==='age'?1:0.1}" inputmode="decimal" min="${lo}" max="${hi}" name="${k}" value="${s.profile?.[k]??''}" placeholder="选填"></label>`).join('')}</div><button class="primary full">保存档案</button></form>`)
+ $('profile').onsubmit=ev=>{ev.preventDefault();let obj={};for(let [k,v] of new FormData(ev.target))if(v!=='')obj[k]=Number(v)
+ try{s.profile=readProfile(obj);setMetrics();let ok=save();dlg.close();render();notify(ok?'档案已存到本机':'请先备份记录')}catch{notify('请核对体重和肌肉量')}}
+}
+function foodHint(){
+ const w=series(s,'weight').at(-1)?.[1]||s.profile?.weight
+ return w?'按最近体重估算，每日约 '+Math.round(w*1.6)+'–'+Math.round(w*2)+' g 蛋白质。':'填写体重后，可按每日每公斤体重 1.6–2.0 g 估算蛋白质。'
+}
+function muscleHint(){
+ let p=s.profile||{}
+ return (p.goal?'同一设备的长期参考目标 '+p.goal+' kg。':'')+'结合围度和训练表现看变化，单次读数不能确认增肌。'
+}
+function transfer(){
+ const env=navigator.userAgent.includes('MicroMessenger')?'微信内置浏览器':navigator.standalone||matchMedia('(display-mode: standalone)').matches?'主屏幕应用':'当前浏览器'
+ openBox('本机与备份',`<p class="note"><b>${env} · <span id="offStatus">${esc(offlineHint.textContent)}</span></b></p>
+ <div class="box note">每组重量、次数、勾选和笔记自动存到这台设备。微信、Safari、主屏幕应用可能各自保存一份。切换入口、换手机或清缓存前先备份。</div>
+ <button class="dark full" onclick="textBackup(false)">复制备份到备忘录</button>
+ <button class="secondary full bottom" onclick="textBackup(true)">粘贴备份恢复</button>
+ <div class="row bottom"><button class="secondary grow" onclick="sendFile(false)">导出文件</button><button class="secondary grow" onclick="$('upload').click()">导入文件</button></div>
+ <button class="secondary full bottom" onclick="sendFile(true)">导出表格 CSV</button>
+ <p class="note bottom">完整备份含训练和体测，请妥善保管。CSV 用于 Numbers 或 WPS 查看。文件下载受限时用复制和粘贴。</p>
+ <details class="bottom"><summary>添加到 iPhone 主屏幕</summary><p class="note bottom">在微信右上角菜单用 Safari 打开，再在 Safari 点共享，选「添加到主屏幕」。第一次从新图标打开时请联网，看到「离线页面已就绪」后可试飞行模式。建议固定从同一个入口记录。</p></details>
+ <button class="link bottom" onclick="settings()">计划日期与档案</button>`)
+}
+function dumpText(){return JSON.stringify(s)}
+function textBackup(paste){
+ openBox(paste?'粘贴恢复':'复制备份',`<p class="note">${paste?'将之前保存的完整 JSON 备份粘贴到下方。':'点击复制后，粘贴到自己的备忘录保存。复制按钮不可用时，长按下面的文字并全选复制。'}</p><textarea id="dump" rows="7" style="margin:15px 0;font-family:monospace" spellcheck="false" autocapitalize="off" ${paste?'':'readonly'}></textarea><button class="primary full" id="copyButton">${paste?'核对并恢复':'复制全部记录'}</button>`)
+ let input=$('dump');if(!paste)input.value=dumpText()
+ $('copyButton').onclick=async()=>{if(paste){restore(input.value);return}
+ input.focus();input.select();input.setSelectionRange(0,input.value.length)
+ try{await navigator.clipboard.writeText(input.value);notify('已复制，请粘贴到备忘录保存')}catch{let ok=false;try{ok=document.execCommand('copy')}catch{}notify(ok?'已复制，请粘贴到备忘录保存':'请长按全选，手动复制')}}
+}
+function restore(raw){
+ try{
+  if(raw.length>500000)throw Error()
+  let z=clean(JSON.parse(raw.replace(/^\uFEFF/,'').trim())),b=summary(z)
+  if(protect||memoryOnly){notify('无法安全覆盖，请在正常存储的页面恢复');return}
+  if(!confirm('备份开始日 '+z.start+'，共 '+b.done+' 次训练、'+b.sets+' 组。确认替换本机当前记录？'))return
+  try{if(lastSnapshot)localStorage.setItem(key+'.undo',lastSnapshot)}catch{}
+  s=z;setMetrics();const ok=save();deadline=pause=0;tick();dlg.close();go(0,today());notify(ok?'备份已恢复':'请检查本机存储')
+ }catch{notify('请使用完整的 VFORM 备份')}
+}
+function csvData(){
+ const rows=[['计划日','日期','内容','打卡','动作','组号','目标次数','组间休息/秒','重量/kg','实际次数','余力','已完成','晨重/kg','肌肉量/kg','体脂率/%','腰围/cm','肩围/cm','饮食蛋白质/g','当天感受','训练笔记']]
+ for(let a of days){
+  let x=log(a.d),m=s.bio[a.d]||{},first=true
+  let base=[a.d,date(a.d),a.title,x.done?'是':'']
+  function row(vals){rows.push([...base,...vals,...(first?[...metrics.map(([k])=>m[k]??''),x.feel||'',x.note||'']:Array(8).fill(''))]);first=false}
+  if(!a.total)row(Array(8).fill(''))
+  for(let e of a.items)for(let j=0;j<e.n;j++){let z=x[e.id+j]||{}
+   row([e.name,j+1,e.each+e.reps,e.rest,z.kg?Number(z.kg):'',z.rep?Number(z.rep):'',z.rir?Number(z.rir):'',z.ok?'是':''])
+  }
+ }
+ function quote(v){let t=String(v);if(typeof v==='string'&&/^[\s\uFEFF]*[=+@\-＝＋－＠]/.test(t))t="'"+t;return '"'+t.replaceAll('"','""')+'"'}
+ return '\uFEFF'+rows.map(row=>row.map(quote).join(',')).join('\r\n')
+}
+async function sendFile(csv){
+ const name='VFORM-'+iso()+(csv?'.csv':'.json'),blob=new Blob([csv?csvData():dumpText()],{type:csv?'text/csv;charset=utf-8':'application/json'})
+ try{const f=new File([blob],name,{type:blob.type})
+ if(navigator.canShare?.({files:[f]})){await navigator.share({files:[f]});return}
+ }catch(err){if(err.name==='AbortError')return}
+ const a=document.createElement('a');a.download=name;a.href=URL.createObjectURL(blob);dlg.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+ if(navigator.userAgent.includes('MicroMessenger'))notify('下载未开始时，请改用复制备份')
+}
+function newDate(){
+ const now=iso();if(now!==seenDate&&tab===0&&!dlg.open&&day===Math.min(30,Math.max(1,Math.round((Date.parse(seenDate)-Date.parse(s.start))/86400000)+1))){day=today();render()}
+ if(!dlg.open)seenDate=now
+}
+let seenDate=iso()
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')newDate()})
+setInterval(newDate,60000)
+
+let today=()=>Math.max(1,Math.min(30,dayAt(s.start))),day=today(),tab=0,metric=0,idx=0,deadline=0,pause=0,toastID
+const esc=t=>String(t??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const date=d=>shift(s.start,d-1),md=d=>date(d).slice(5).replace('-','/'),log=d=>s.log[d]||{},cur=()=>s.log[day]??=( {} )
+function notify(m){let el=$('toast');(dlg.open?dlg:document.body).append(el);el.textContent=m;clearTimeout(toastID);toastID=setTimeout(()=>el.textContent='',2400)}
+function go(t,d=day){if(d!==day){deadline=pause=0;tick()}tab=t;day=d;render();window.scrollTo(0,0)}
+function numDone(e){return Array.from({length:e.n},(_,j)=>log(day)[e.id+j]?.ok).filter(Boolean).length}
+function render(){
+ $('gear').innerHTML=ic('gear',19)
+ $('nav').innerHTML=['每日训练','30 天计划','身体趋势','训练指南'].map((v,i)=>'<button class="'+(tab===i?'on':'')+'" onclick="go('+i+','+(i===0?'today()':'day')+')">'+ic(['gym','cal','chart','book'][i],19)+v+'</button>').join('')
+ $('app').innerHTML=[home,calendar,report,manual][tab]()
+}
+function calendarCard(){
+ let {done,rest}=summary(s)
+ return `<section class="card"><div class="spread"><h2>30 天进度</h2><button class="link" onclick="go(1)">完整计划 ${ic('right',15)}</button></div>
+ <div class="meter"><i style="width:${(done+rest)/30*100}%"></i></div><div class="spread small muted"><span>已训练 <b>${done}</b> / 23 天</span><span>已休息 <b>${rest}</b> / 7 天</span></div>
+ <div class="cal">${days.map(a=>`<button title="${md(a.d)} · ${a.title}" class="day ${a.t===3?'off':''} ${log(a.d).done?'checked':''} ${day===a.d?'sel':''} ${dayAt(s.start)===a.d?'current':''}" onclick="go(0,${a.d})">${pad(a.d)}</button>`).join('')}</div>
+ <div class="legend">${['已选','已完成','训练日','休息日'].map((t,i)=>'<span><i class="dot" style="background:'+['var(--lime)','var(--ink)','#e9ece7','#dfe2fc'][i]+'"></i>'+t+'</span>').join('')}</div></section>`
+}
+function snapshot(){return `<section class="card"><div class="spread"><h2>身体数据</h2><button class="link" onclick="go(2)">趋势报告 ${ic('right',15)}</button></div><div class="stats">${[0,2,1].map(i=>{let [k,n,u,v]=metrics[i],b=series(s,k).at(-1);return '<div><small>'+n.replace('晨起','')+' · '+u+'</small><b>'+(b?b[1]:(v??'—'))+'</b><small>'+(b?'D'+pad(b[0]):v?'起始档案':'待记录')+'</small></div>'}).join('')}</div><button class="secondary full" onclick="record(day)">${ic('plus')}记录身体数据</button></section>`}
+function home(){
+ let a=days[day-1],n=a.items.reduce((m,e)=>m+numDone(e),0),x=log(day),now=dayAt(s.start),dt=new Date(date(day)+'T12:00:00')
+ let label=day===now?'今日训练':now<1&&day===1?'首日预览':now>30&&day===30?'计划回顾':'训练安排'
+ return `<div class="spread title"><div class="row"><h1>${label}</h1><span class="muted small">${dt.getMonth()+1}月${dt.getDate()}日 <span class="dateFull">星期${'日一二三四五六'[dt.getDay()]}</span></span></div>
+ <div class="row"><button class="round" aria-label="前一天" onclick="go(0,day-1)" ${day===1?'disabled':''}>${ic('left',16)}</button><button class="dayno" onclick="go(1)"><b>Day ${pad(day)}</b><small>/ 30</small></button><button class="round" aria-label="后一天" onclick="go(0,day+1)" ${day===30?'disabled':''}>${ic('right',16)}</button></div></div>
+ <div class="grid"><div class="stack"><section class="hero"><div class="eyebrow">第 ${a.r} 轮　/　${a.phase}${x.done?'　✓ 已打卡':''}</div><h2>${a.title}</h2>
+ <div class="info">${a.total?`<span>${ic('gym')} ${a.items.length} 个动作</span><span>${ic('list')} ${a.total} 组</span><span>${ic('time')} 约 ${a.min} 分钟</span>`:'<span>'+ic('moon')+' 练三休一　·　今天不安排力量训练</span>'}</div>
+ <button class="cta" onclick="${a.total&&!x.done?'exercise(first())':'finish()'}">${a.total&&!x.done?ic('play',16):ic('tick')}${x.done?'查看打卡':!a.total?'休息打卡':n===a.total?'完成训练':n?'继续训练':'开始训练'}${ic('arrow',19)}</button></section>
+ <div class="tabbar">${days.filter(q=>q.r===a.r).map(q=>`<button class="${q.d===day?'on':''}" onclick="go(0,${q.d})"><b>${pad(q.d)}</b> ${q.short}</button>`).join('')}</div>
+ <section class="card"><div class="spread head"><div class="row"><h2>${a.total?'动作清单':'恢复建议'}</h2>${a.total?`<span class="badge ${n?'good':''}">${n} / ${a.total} 组</span>`:''}</div>
+ <button class="link" onclick="help()">${ic('book',16)} ${a.total?'热身与要领':'恢复说明'}</button></div>
+ ${a.total?a.items.map((e,i)=>`<button class="item" onclick="exercise(${i})"><span class="square">${fig(e.icon)}</span><span class="grow"><b>${e.name}</b><small>${e.muscle}</small></span><span class="nums">${e.n} 组 × ${e.reps} 次<small>${numDone(e)?'✓ '+numDone(e)+' 组 · ':''}${e.each?e.each+' · ':''}休 ${e.rest}s</small></span><span class="dim">${ic('right',16)}</span></button>`).join(''):restTasks.map(([t,c],i)=>'<div class="box"><h3>'+t+'</h3><p class="note">'+c+'</p></div>').join('')}
+ <button class="secondary full bottom" onclick="finish()">${ic(x.done?'tick':'edit',17)}${x.done?'查看或修改记录':a.total?'结束训练并记录':'记录恢复情况'}</button></section></div>
+ <aside class="stack">${calendarCard()}${snapshot()}<section class="card tint"><h3 class="row">${ic('target')}本轮提示</h3><p class="note">${coaching[a.p]}</p><button class="link bottom" onclick="go(3)">查看增肌方案 ${ic('arrow',16)}</button></section></aside></div>`
+}
+function calendar(){
+ return `<div class="spread title"><div><h1>30 天计划</h1><p class="sub">${s.start} 至 ${date(30)}<span class="sep">　·　练三休一</span></p></div><button class="secondary" onclick="settings()">${ic('cal')}改日期</button></div><div class="cycles">${Array.from({length:8},(_,i)=>{let ds=days.slice(i*4,i*4+4);return `<section class="card"><div class="spread head"><h2>第 ${i+1} 轮</h2><span class="badge good">${ds[0].phase}　·　余力 ${ds[0].rir} 次</span></div>${ds.map(a=>`<button class="line ${day===a.d?'active':''}" onclick="go(0,${a.d})"><span class="num">${pad(a.d)}</span><small>${md(a.d)}</small><div class="grow"><b>${a.title}</b><small>${a.total?a.items.length+' 动作 · '+a.total+' 组 · 约 '+a.min+' 分钟':'完全休息或轻松散步'}</small></div>${log(a.d).done?'<span class="badge good">✓ 已打卡</span>':dayAt(s.start)===a.d?'<span class="badge">今天</span>':''}${ic('right',15)}</button>`).join('')}<p class="note box">${i===7?'第 30 天结束本期。继续训练时，第 31 天接胸和三头，第 32 天休息。':coaching[ds[0].p]}</p></section>`}).join('')}</div>`
+}
+function graph(){
+ let [k,n,u,v]=metrics[metric],arr=series(s,k),a=v?[[0,v],...arr]:arr
+ let vals=a.map(x=>x[1]),lo=Math.min(...vals)-.5,hi=Math.max(...vals)+.5,X=d=>43+d*16.5,Y=x=>153-(x-lo)/(hi-lo)*125
+ if(!a.length)return '<div class="box note">还没有记录。添加第一条'+n+'数据后即可查看。</div>'
+ return `<svg class="chart" viewBox="0 0 560 194" role="img" aria-label="${n}变化">${[0,.5,1].map(f=>{let v=lo+f*(hi-lo);return `<path d="M43 ${Y(v)}H538" stroke="#e0e5dc" stroke-dasharray="4 4"/><text x="1" y="${Y(v)+4}" font-size="13" fill="#667064">${v.toFixed(1)}</text>`}).join('')}${[0,7,14,21,30].map(d=>`<text x="${X(d)}" y="181" font-size="13" fill="#667064" text-anchor="middle">${d?'D'+d:'起点'}</text>`).join('')}<polyline fill="none" stroke="#8fb320" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.2" points="${a.map(([d,v])=>X(d)+','+Y(v)).join(' ')}"/>${a.map(([d,v])=>`<circle cx="${X(d)}" cy="${Y(v)}" r="5" stroke="#233013" fill="#ccfa50" stroke-width="2"><title>${d?'第 '+d+' 天':'起点'} · ${v} ${u}</title></circle>`).join('')}</svg>`
+}
+function report(){
+ let [k,n,u,v]=metrics[metric],arr=series(s,k),last=arr.at(-1),delta=last?+(last[1]-(v||arr[0][1])).toFixed(2):0,b=summary(s),ratios=series(s,'shoulder').filter(([d])=>s.bio[d].waist).map(([d,x])=>[d,(x/s.bio[d].waist).toFixed(2)])
+ return `<div class="spread title"><h1>身体趋势</h1><button class="primary" onclick="record(day)">${ic('plus')}记录数据</button></div><div class="grid"><div class="stack"><section class="card"><h2>身体与饮食记录</h2><div class="tabs">${metrics.map(([k,n],i)=>'<button class="'+(metric===i?'on':'')+'" onclick="metric='+i+';render()">'+n+'</button>').join('')}</div>
+ <div class="spread"><span><span class="metricValue">${last?last[1]:v??'—'}</span> ${u}</span><span class="badge">${last?'D'+pad(last[0])+' · '+(v?'较起点':'较首次')+' '+(delta>0?'+':'')+delta+(k==='fat'?' 个百分点':' '+u):v?'初始报告':'待记录'}</span></div>${graph()}<p class="note">${['看每周均重，减少水分波动的影响。',muscleHint(),'相同条件复测，不为追求单一体脂数字而减餐。','自然呼气，固定位置水平测量。','双臂放松，绕过两侧肩峰下方最宽处。',foodHint()][metric]}</p>
+ <details class="bottom"><summary>全部记录 · ${arr.length} 天</summary>${arr.slice().reverse().map(([d,x])=>`<button class="spread line" onclick="record(${d})"><span>D${pad(d)}　${md(d)}</span><b>${x} ${u}</b>${ic('edit',16)}</button>`).join('')||'<p class="note">暂无新增数据。</p>'}</details></section>
+ <section class="card"><h2>晨重周均 <small>kg</small></h2><div class="week bottom">${weeks(s).map(({count,avg},i)=>`<div><small>第 ${i+1} 周</small><b>${avg||'—'}</b><small>${count} 次</small></div>`).join('')}</div><p class="note box">${advice(s)}</p><p class="note">肩腰比　${ratios.length?ratios.map(([d,x])=>'D'+d+' · '+x).join('　→　'):'同一天记录肩围、腰围后显示'}</p></section>
+ <section class="card"><h2>主动作表现</h2><p class="note bottom">对比打勾并填写次数的首组。辅助重量用负数，自重填 0。动作、器械和余力相近时再比较。</p>${['press','side','pull','row','bench'].map(id=>{let a=liftHistory(s,id);return '<details><summary>'+DB[id][0]+'<small>'+a.length+' 次记录</small></summary>'+ (a.map(x=>'<button class="line" onclick="go(0,'+x.d+')">D'+pad(x.d)+'　'+x.text+'</button>').join('')||'<p class="note">训练后在这里查看。</p>')+'</details>'}).join('')}</section></div>
+ <div class="stack"><section class="card"><h2>本期累计</h2><div class="stats"><div><b>${b.done}<small> / 23</small></b><small>训练打卡</small></div><div><b>${b.rest}<small> / 7</small></b><small>恢复打卡</small></div><div><b>${b.sets}</b><small>完成组数</small></div></div><button class="secondary full" onclick="showJournal()">查看每日记录</button></section>
+ <section class="card tint"><h2>30 天观察目标</h2><p class="note bottom">关注腰围、体重周均与动作质量。推肩、侧平举、引体、卧推中，争取两项同重多做 1–2 次。</p><button class="link bottom" onclick="go(3)">查看完整分析 ${ic('arrow')}</button></section>
+ ${profileCard()}</div></div>`
+}
+function manual(){
+ return `<div class="spread title"><h1>增肌指南</h1><button class="secondary" onclick="printGuide()">打印指南</button></div><div class="grid"><div class="card prose">${guide.map(([i,t,ps])=>`<details ${i==='01'||i==='02'?'open':''}><summary><span class="mini">${i}</span>${t}</summary>${ps.map(x=>'<p>'+x+'</p>').join('')}</details>`).join('')}<details><summary>研究与参考资料</summary><p>研究支持一般原则。30 天的动作和组次用于训练参考，按恢复情况调整。</p>${sources.map(([t,url],i)=>'<a target="_blank" rel="noopener noreferrer" href="'+url+'">['+(i+1)+'] '+t+' ↗</a>').join('')}</details></div><div class="stack"><section class="card tint"><h2>目标优先级</h2><p class="note bottom">肩宽与后束 → 背阔和中背 → 胸部<br>背日加二头，胸日加三头，隔轮练腿。</p></section><section class="card"><h2>每日参考</h2><p class="note bottom">${foodHint()}<br>组间休息 45–150 秒，必要时延长</p><button class="dark full bottom" onclick="go(0,today())">回到训练 ${ic('arrow')}</button></section></div></div>`
+}
+function printGuide(){document.querySelectorAll('details').forEach(x=>x.open=true);window.print()}
+function openBox(title,body){
+ $('panel').innerHTML='<div class="modal"><div class="spread head"><h2>'+title+'</h2><button id="nowSaved" onclick="transfer()" class="'+storeHint.className+'">'+esc(storeHint.textContent)+'</button><button class="round" aria-label="关闭" onclick="dlg.close()">'+ic('x')+'</button></div>'+body+'</div>'
+ if(!dlg.hasAttribute('open'))dlg.showModal()
+ dlg.scrollTop=0;$('panel').scrollTop=0
+}
+dlg.onclose=()=>{render();if($('toast').parentNode===dlg)document.body.append($('toast'))}
+function help(){openBox('训练前先看','<div class="prose"><p>'+warm+'</p><p>'+coaching[days[day-1].p]+'</p><p>RIR 指该组结束时，还能以规范动作完成的次数。左右分开做时，两边都完成后打一次勾。每组打勾即启动休息计时。</p><p>'+safety+'</p></div>')}
+function first(){let a=days[day-1];let i=a.items.findIndex(e=>numDone(e)<e.n);return i<0?a.items.length:i}
+function field(id,k,el){
+ if(el.validity.badInput||!el.checkValidity()){el.reportValidity();return false}
+ let x=cur()[id]??={};if((x[k]??'')!==el.value){x[k]=el.value;save()}return true
+}
+function check(j){
+ let a=days[day-1],e=a.items[idx],id=e.id+j,x=cur()[id]??={}
+ for(let el of $('set'+j).querySelectorAll('input'))if(!field(id,el.dataset.k,el))return
+ x.ok=!x.ok;if(!x.ok&&!a.items.some(numDone))cur().done=false;save()
+ if(x.ok){deadline=Date.now()+e.rest*1000;pause=0}else{deadline=pause=0}
+ tick();exercise(idx);render();requestAnimationFrame(()=>{let p=$('panel');if(p.scrollHeight>p.clientHeight+60)p.scrollTop=p.scrollHeight})
+}
+function exercise(i){
+ let a=days[day-1],e=a.items[i];if(!e){finish();return}
+ idx=i;let prev=liftHistory(s,e.id,day).at(-1),data=log(day)
+ openBox(e.name,`<div class="spread"><span class="badge good">动作 ${i+1} / ${a.items.length}　·　${e.muscle}</span><small>D${pad(day)}</small></div>
+ <h3 class="bottom">${e.n} 组 × ${e.each}${e.reps} 次　·　休 ${e.rest} 秒</h3><div class="box note">${e.tip}<br><b>可替换</b>　${e.alt}</div>
+ ${i===0?'<details><summary>先热身 5–10 分钟，疼痛时停止</summary><p class="note">'+warm+safety+'</p></details>':''}
+ <p class="note">${prev?'上次首组 · D'+prev.d+'　'+esc(prev.text):'首次记录，先从轻重量开始。'}<br>每组留 ${a.rir} 次余力（RIR）。${e.each?'两边完成后打一次勾，次数记单侧。':''}</p>
+ <div class="reps small muted"><span>组</span><span>重量 kg</span><span>次数</span><span>RIR</span><span>完成</span></div>
+ ${Array.from({length:e.n},(_,j)=>{let id=e.id+j,x=data[id]||{};return `<div class="reps ${x.ok?'ok':''}" id="set${j}"><b>${j+1}</b>${['kg','rep','rir'].map((k,l)=>`<input type="number" aria-label="第${j+1}组${['重量','次数','余力'][l]}" inputmode="${!l&&['pull','dip'].includes(e.id)?'text':l?'numeric':'decimal'}" step="${l?1:'any'}" min="${l===1?1:l?0:-300}" max="${l===1?300:l?15:1000}" placeholder="${l===0?'—':l===1?e.reps:a.rir}" value="${esc(x[k])}" data-k="${k}" oninput="field('${id}','${k}',this)">`).join('')}<button class="check" aria-label="完成第${j+1}组" aria-pressed="${!!x.ok}" onclick="check(${j})">${ic('tick',22)}</button></div>`}).join('')}
+ <p class="small muted bottom">可只打勾。哑铃按单只记，自重填 0，辅助填负数。替换动作请在训练小结中注明。</p>
+ <div class="spread bottom"><button class="secondary" onclick="exercise(idx-1)" ${!idx?'disabled':''}>上一个</button><button class="dark" onclick="exercise(idx+1)">${i+1===a.items.length?'训练小结':'下一个动作'} ${ic('arrow')}</button></div>`)
+ tick()
+}
+function tick(){
+ let n=pause||Math.max(0,Math.ceil((deadline-Date.now())/1000))
+ if(!deadline&&!pause){$('clock').innerHTML='';return}
+ let v=(pause?'p':'a')+n;if($('clock').dataset.v===v&&$('clock').innerHTML)return;$('clock').dataset.v=v
+ $('clock').innerHTML=`<div class="ticker spread"><span>${n?'组间休息':'休息结束'}</span><b>${pad(Math.floor(n/60))}:${pad(n%60)}</b><div class="row">${n?'<button onclick="pauseTimer()">'+(pause?'继续':'暂停')+'</button>':''}<button onclick="deadline=pause=0;tick()">${n?'跳过':'知道了'}</button></div></div>`
+}
+function pauseTimer(){if(pause){deadline=Date.now()+1000*pause;pause=0}else{pause=Math.max(0,Math.ceil((deadline-Date.now())/1000));deadline=0}tick()}
+setInterval(()=>{if(dlg.open)tick()},300)
+function finish(){
+ let a=days[day-1],n=a.items.reduce((m,e)=>m+numDone(e),0),x=log(day)
+ deadline=pause=0;tick()
+ openBox('D'+pad(day)+' · '+(a.total?'训练小结':'恢复记录'),`<div class="box note">${a.total?'已勾选 '+n+' / '+a.total+' 组。'+(n<a.total?'允许按实际情况提前结束，未勾选的组不会计入统计。':'今天的计划组已全部完成。'):'今天不安排力量训练。可以记录一下睡眠、酸痛和关节状态。'}</div>
+ <label class="block">整体感受<select id="feel" onchange="cur().feel=this.value;save()">${['未选择','轻松','刚好','偏累','疲劳明显','疼痛或不适'].map(t=>'<option '+(x.feel===t?'selected':'')+'>'+t+'</option>').join('')}</select></label>
+ <label class="block">训练笔记<textarea id="memo" maxlength="800" rows="4" placeholder="记录换了什么动作、实际重量或需要调整的地方…" oninput="cur().note=this.value;save()">${esc(x.note)}</textarea></label>
+ ${a.total&&n<a.total?'<button class="secondary full" onclick="exercise(first())">继续记录未完成组</button>':''}
+ <div class="actions bottom">${x.done?'<button class="secondary" onclick="completeDay(false)">撤销打卡</button>':''}<button class="primary grow" onclick="completeDay(true)">${x.done?'保存记录':a.total?'结束并打卡':'完成休息打卡'} ${ic('tick')}</button></div>`)
+}
+function completeDay(v){
+ let a=days[day-1]
+ if(v&&a.total&&!a.items.some(numDone)){notify('请先勾选实际完成的组');return}
+ cur().done=v;const ok=save();dlg.close();render();notify(!ok?'未保存，请备份':v?'已记录第 '+day+' 天':'已撤销打卡，保留组数记录')
+}
+function record(d){
+ let x=s.bio[d]||{}
+ openBox('记录身体数据',`<form id="bioForm"><label class="block">记录日期<select onchange="record(+this.value)">${days.map(a=>'<option value="'+a.d+'" '+(a.d===d?'selected':'')+'>D'+pad(a.d)+'　'+date(a.d)+'</option>').join('')}</select></label>
+ <div class="formgrid">${metrics.map(([k,n,u,v,min,max])=>`<label>${n}（${u}）<input type="number" inputmode="decimal" step="0.1" min="${min}" max="${max}" name="${k}" value="${esc(x[k])}" placeholder="${v?'起点 '+v:'选填'}"></label>`).join('')}</div>
+ <p class="note">只填实测值。保存后，留空的项目会清除当天对应数据。晨重建议起床如厕后、早餐前测量。</p>
+ <button class="dark full bottom">保存记录 ${ic('tick')}</button></form>`)
+ $('bioForm').onsubmit=ev=>{ev.preventDefault();let o={};for(let [k,v] of new FormData(ev.target))if(v!=='')o[k]=+v
+ if(o.weight&&o.muscle&&o.muscle>=o.weight)return notify('请核对肌肉量与体重')
+ s.bio[d]=o;let ok=save();dlg.close();render();notify(ok?'D'+pad(d)+' 数据已存本机':'保存失败，请备份')}
+}
+function settings(){
+ openBox('计划与数据',`<form id="dates"><label class="block">第 1 天的日期<input id="start" type="date" min="2000-01-01" max="2099-12-31" required value="${s.start}"></label><p class="note">更改开始日期会整体平移 30 天，记录仍跟随原来的计划日。临时休息后可直接从日历选择下一次要练的内容。</p><button class="dark full bottom">应用日期</button></form>
+ <div class="row bottom"><button class="secondary grow" onclick="profileBox()">起始档案</button><button class="secondary grow" onclick="showJournal()">每日记录</button></div>
+ <button class="secondary full bottom" onclick="transfer()">备份与恢复</button>
+ <p class="box note">数据仅存当前入口。微信、Safari、主屏幕可能不互通，换入口前请先备份。建议在 Safari 里添加到主屏幕。</p>`)
+ $('dates').onsubmit=ev=>{ev.preventDefault();s.start=$('start').value;save();dlg.close();go(0,today())}
+}
+function clean(o){
+ if(o.v!==1||!/^20\d\d-\d\d-\d\d$/.test(o.start)||shift(o.start,0)!==o.start||!o.bio||!o.log)throw Error()
+ let z=initial();z.start=o.start;z.profile=readProfile(o.profile)
+ for(let a of days){let x=o.log[a.d],b=o.bio[a.d]
+ if(b){let m=z.bio[a.d]={};for(let [k,n,u,v,min,max] of metrics)if(Number.isFinite(b[k])&&b[k]>=min&&b[k]<=max)m[k]=b[k]}
+ if(x){let m=z.log[a.d]={done:!!x.done,note:String(x.note||'').slice(0,800),feel:String(x.feel||'').slice(0,20)}
+ for(let e of a.items)for(let i=0;i<e.n;i++){let id=e.id+i,u=x[id];if(!u)continue
+ let v=m[id]={ok:!!u.ok};for(let k of ['kg','rep','rir'])if(u[k]!==''&&Number.isFinite(Number(u[k])))v[k]=String(Number(u[k]))}}
+ }return z
+}
+
+$('upload').onchange=async ev=>{let f=ev.target.files[0];if(!f)return;ev.target.value='';try{if(f.size>1500000)throw Error();restore(await f.text())}catch{notify('请选择本机导出的 JSON 备份文件')}}
+function showJournal(){
+ let out=''
+ for(const a of [...days].reverse()){
+  let x=log(a.d),m=s.bio[a.d]||{},entries=[]
+  for(let e of a.items){
+    let sets=[]
+    for(let j=0;j<e.n;j++){
+      let z=x[e.id+j];if(!z||(!z.ok&&!z.rep&&!z.kg&&!z.rir))continue
+      sets.push((j+1)+'组 '+(z.ok?'✓ ':'未勾选 ')+[z.kg!==''&&z.kg!=null?z.kg+' kg':'',z.rep?z.rep+' 次':'',z.rir!==''&&z.rir!=null?'RIR '+z.rir:''].filter(Boolean).join(' · '))
+    }
+    if(sets.length)entries.push('<p class="note"><b>'+e.name+'</b><br>'+sets.map(esc).join('<br>')+'</p>')
+  }
+  const nums=metrics.filter(([k])=>m[k]!=null).map(([k,n,u])=>n+' '+m[k]+u)
+  if(nums.length)entries.push('<p class="note">'+esc(nums.join('　'))+'</p>')
+  if(x.feel||x.note)entries.push('<p class="note">'+esc([x.feel,x.note].filter(Boolean).join('　'))+'</p>')
+  if(!x.done&&!entries.length)continue
+  out+='<div class="box past"><b>D'+pad(a.d)+'　'+md(a.d)+'　'+a.title+'</b><p class="muted">'+(x.done?'已打卡':'有记录，未打卡')+'</p>'+entries.join('')+'<button class="dark full bottom" onclick="dlg.close();go(0,'+a.d+')">查看这一天</button></div>'
+ }
+ openBox('每日记录',out||'<p class="note">还没有记录。训练时填写第一组数据，或保存一次体测，就能在这里找到。</p>')
+}
+
+
+readPhone();day=today();render();setupOffline()
+
+</script></body></html>
+
