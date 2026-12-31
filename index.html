@@ -319,7 +319,59 @@ strong{font-weight:700}button{touch-action:manipulation}
  .quickclock{font-size:12px}
 }
 @media print{.preplist,.basisbanner{display:none!important}}
-</style></head><body><header><div class="wrap bar"><button class="brand" onclick="go(0,today())" aria-label="返回今日"><svg viewBox="0 0 40 38"><rect x="0" y="0" width="40" height="38" rx="11" fill="#181c19"/><path d="M5 9h8l5 13L27 9h8L20 30h-5Z" fill="#ccfa50"/><path d="M17 9h6l-4 6Z" fill="#ccfa50"/></svg>VFORM<span class="edition">2.1</span></button><nav id="nav"></nav><div class="row"><button id="storeHint" onclick="transfer()">本机记录</button><button class="backup" onclick="transfer()">备份</button><button class="round" id="gear" onclick="settings()" aria-label="计划设置"></button></div></div></header><div id="warn" class="warn"></div><main class="wrap"><div id="app"></div><footer>VFORM 2.1　/　本机保存　·　<span id="offlineHint">检查离线状态…</span></footer></main><dialog id="dlg"><div id="panel"></div><div id="clock"></div></dialog><div id="toast" class="toast" role="status"></div><input hidden type="file" accept=".json" id="upload"><script>
+.daycue{display:flex;align-items:center;justify-content:space-between;text-align:left;gap:6px;width:100%;padding:13px 15px;margin:0 0 14px;border-radius:16px;background:#203329;color:var(--lime);font-variant-numeric:tabular-nums}
+.daycue b,.daycue small{display:block}
+.daycue small{font-size:13px;font-weight:600;margin:0 0 5px;color:#e4f1dd}
+.daycue b{font-size:18px;line-height:1.26}
+.daycue>span:last-child{display:flex;align-items:center;white-space:nowrap;font-size:13px;font-weight:650}
+.openlift .listkg{font-size:12px;line-height:1.4;color:#42651a;font-weight:650}
+.dosecard{--ink:#233428;--mut:#54644e;--dim:#6e7c72;background:#f2f6eb;border:1px solid #dbe6d0;padding:12px;border-radius:16px;margin:12px 0 9px}
+.dosecard.care{background:#fff7ed;border-color:#efddc7;--mut:#83511c}
+.dosehead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:3px;margin:0 0 8px;line-height:1.32}
+.dosehead b{color:var(--ink);font-size:16px}
+.dosehead>span{font-size:12.6px;font-weight:600;color:var(--mut)}
+.doserail{display:grid;grid-template-columns:repeat(var(--sets),minmax(0,1fr));gap:5px;align-items:stretch;margin:7px 0 9px}
+.doserail>div{min-width:0;border-radius:11px;padding:7px 1px 8px;text-align:center;background:#fff;color:#17251b;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;line-height:1.2;font-variant-numeric:tabular-nums}
+.doserail .nextup{background:#233428;color:var(--lime)}
+.doserail .logged{background:#dfe9d9;color:#425a47}
+.doserail .nextup small,.doserail .nextup span{color:white}
+.doserail small,.doserail span{display:block;color:#536557;font-weight:500;font-size:12px}
+.doserail b{display:block;font-size:clamp(16px,4.9vw,20px);letter-spacing:-.45px;max-width:100%;overflow-wrap:anywhere}
+.doserail[style*="sets:5"] b{font-size:clamp(14px,4.35vw,17px)}
+.dosecard p{line-height:1.56;font-size:13.5px;color:var(--mut);margin:5px 0 0}
+.dosecard .dosereason{color:#344633;font-size:14px}
+.doserule{margin:6px 0 -4px}
+.doserule summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:3px;padding:7px 0;font-size:13px;font-weight:600;color:#435836}
+.doserule summary:after{content:'+';font-size:18px;line-height:1}
+.doserule[open] summary:after{content:'−'}
+.doserule[open]{padding-bottom:6px}
+.doserule button,.replay button,.acceptset{padding:10px 12px;line-height:1.35;margin-top:8px;background:#263828;color:var(--lime);border-radius:10px;font-size:13.5px;font-weight:700}
+.replay{border-top:1px solid #d6e0ce;margin-top:9px;padding:10px 0 1px}
+.replay b{font-size:14px}
+.replay p{font-size:13px}
+.acceptset,.replay button{width:100%}
+.doserule button{background:white;border:1px solid #cedbbf;color:#34452a}
+.advicebox .usekg{display:inline-flex;align-items:center;gap:5px;justify-content:center;max-width:100%;width:100%;padding:9px 12px;font-size:14px;text-align:center}
+.advicebox>span{flex:1;min-width:0}
+.recweights{display:block;font-size:17px;color:#355618;margin:5px 0;line-height:1.4}
+.reviewline small{font-size:12px;font-weight:650;color:#435d26}
+@media(max-width:369px){
+ .dosecard{padding:9px}.doserail{gap:4px}.doserail small,.doserail span{font-size:11px}
+ .dosehead b{font-size:15px}.dosehead>span{font-size:12px}
+ .daycue{padding:11px}.daycue b{font-size:16px}
+ .daycue>span:last-child{font-size:12px}
+ .doserail[style*="sets:5"] small,.doserail[style*="sets:5"] span{font-size:10px}
+}
+
+
+.reserve{margin:7px 0 9px;padding:11px 12px 12px;border:1px solid #dce2d2;border-radius:13px;background:#fbfcfa;font-size:14px}
+.reserve>div:first-child{display:flex;gap:5px;justify-content:space-between;align-items:center}
+.reserve>div:first-child span{color:#606a65;font-size:12px}
+.reserveopts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin:8px 0}
+.reserveopts button{min-height:42px;background:#edf3e5;color:#283921;border:1px solid #dbe5ce;font-size:16px;font-weight:750;border-radius:9px}
+.reserveopts button:active{background:var(--lime)}
+.reserve p{font-size:12px;line-height:1.5;color:#5f6c62;margin:0}
+</style></head><body><header><div class="wrap bar"><button class="brand" onclick="go(0,today())" aria-label="返回今日"><svg viewBox="0 0 40 38"><rect x="0" y="0" width="40" height="38" rx="11" fill="#181c19"/><path d="M5 9h8l5 13L27 9h8L20 30h-5Z" fill="#ccfa50"/><path d="M17 9h6l-4 6Z" fill="#ccfa50"/></svg>VFORM<span class="edition">2.2</span></button><nav id="nav"></nav><div class="row"><button id="storeHint" onclick="transfer()">本机记录</button><button class="backup" onclick="transfer()">备份</button><button class="round" id="gear" onclick="settings()" aria-label="计划设置"></button></div></div></header><div id="warn" class="warn"></div><main class="wrap"><div id="app"></div><footer>VFORM 2.2　/　本机保存　·　<span id="offlineHint">检查离线状态…</span></footer></main><dialog id="dlg"><div id="panel"></div><div id="clock"></div></dialog><div id="toast" class="toast" role="status"></div><input hidden type="file" accept=".json" id="upload"><script>
 const DB={
 press:['史密斯推肩','三角肌前束、中束','8–12',120,'靠背接近直立，调好安全限位。双脚踩稳，肋骨收好，前臂接近竖直。在肩部舒服的范围内下放，再向上推，避免用腰顶起。','坐姿器械推肩','press'],
 side:['哑铃侧平举','三角肌中束','12–18',75,'微微前倾，肘微屈并保持角度。双臂在身体稍前方展开，肘带着手到接近肩高，缓慢回落。耸肩或甩起来就减重。','侧平举机','side'],
@@ -446,8 +498,9 @@ function cableSuggestion(a,e){
 }
 function moreButton(a,e,c){
  if(a.old||log(a.d).done)return ''
- const extra=e.n-e.baseN,locked=c.paused||c.variant||['偏累','疲劳明显','疼痛或不适'].includes(log(a.d).feel)||a.cut
+ const extra=e.n-e.baseN,locked=c.code==='painBefore'||c.paused||c.variant||['偏累','疲劳明显','疼痛或不适'].includes(log(a.d).feel)||a.cut
  if(locked)return extra?`<button class="link" onclick="adjustSet(-1)">撤回末尾空组</button>`:''
+ if(['raise','ease','gap'].includes(c.code)&&!extra)return '<p class="micro plusinfo">本次先按提示调整负重，暂不叠加组数。</p>'
  if(c.mode!=='level')return '<p class="micro plusinfo">递增和顶组回退各有 4 组，今天按配重方案完成。</p>'
  const cable=e.id==='cable'
  if(cable&&log(a.d)[e.id+(e.n-1)]?.split)return '<p class="micro plusinfo">本次已选末组短歇，今天不叠加第三组。取消分段后可以重新选择。</p>'
@@ -455,16 +508,18 @@ function moreButton(a,e,c){
  <div class="spread"><b>本次 ${e.n} 组${extra?' · 已加 '+extra+' 组':''}</b><div>
  ${extra?'<button class="less" onclick="adjustSet(-1)">撤回空组</button>':''}
  <button class="more" onclick="adjustSet(1)" ${e.n>=e.limit?'disabled':''}>${e.n>=e.limit?'已到建议上限':ic('plus',15)+'加一组'}</button></div></div>
- <p>${cable?cableSuggestion(a,e):'只改今天。动作稳定、无痛、还有目标余力时再加，先选一个重点动作。'}</p></div>`
+ <p>${cable?(c.add?'如果状态良好，可试加一组。今天不叠加短歇。':c.code==='volume'?'本次已经加组，按常规节奏完成即可。':'常规组优先。先完成两次可比较的记录，再按状态试加组。'):'只改今天。动作稳定、无痛、还有目标余力时再加，先选一个重点动作。'}</p></div>`
 }
 function adjustSet(delta){
- let a=days[day-1],e=a.items[idx],c=configFor(a,e),x=cur()
+ let a=days[day-1],e=a.items[idx],c=workConfig(a,e),x=cur()
  if(![1,-1].includes(delta)||a.old||x.done||c.mode!=='level')return
  const z=x[e.id+(e.n-1)]||{}
  if(delta<0){
   if(e.n<=e.baseN)return
   if(z.ok||z.split||['kg','rep','rir'].some(k=>hasValue(z[k]))){notify('末组已有记录，请先自行取消勾选并清空');return}
  }else{
+  if(c.code==='painBefore')return notify('上次有不适，先确认可以无痛训练')
+  if(c.last&&Array.from({length:e.n},(_,j)=>x[e.id+j]).some(q=>q&&hasValue(q.kg)&&+q.kg>c.last.maxkg&&Number.isFinite(c.last.maxkg)))return notify('这次已经加重，暂不叠加组数')
   if(e.n>=e.limit||c.paused||c.variant||a.cut||['疲劳明显','偏累','疼痛或不适'].includes(x.feel))return notify('今日先维持计划，不再加组')
   if(Array.from({length:e.n},(_,j)=>x[e.id+j]).some((q,j)=>q&&(q.split||q.ok&&((hasValue(q.rir)&&+q.rir<+a.rir[0])||(hasValue(q.rep)&&+q.rep<e.range[0]))))){
    notify('已做短歇追加或余力不足，今天不再加组');return
@@ -485,7 +540,7 @@ function splitText(z){
 function splitLine(a,e,c,j){
  if(e.id!=='cable')return ''
  const z=log(a.d)[e.id+j]||{}
- if(!z.split&&(a.cut||a.old||c.paused||c.variant||j!==e.n-1||e.n>e.baseN||log(a.d).done))return ''
+ if(!z.split&&(['raise','volume','ease','gap','painBefore'].includes(c.code)||a.cut||a.old||c.paused||c.variant||j!==e.n-1||e.n>e.baseN||log(a.d).done))return ''
  if(!z.split)return `<button class="splitstart" onclick="toggleSplit(${j})">${ic('time',15)} 第 ${j+1} 组 · 记录 5 秒短歇追加 ${ic('right',14)}</button>`
  const aux=(key,side)=>`<label>${side}侧追加<input type="number" min="0" max="100" step="1" inputmode="numeric" data-k="${key}" data-j="${j}" placeholder="次数" value="${esc(z[key])}" oninput="field('cable${j}','${key}',this)"></label>`
  return `<div class="splitbox" id="split${j}">
@@ -572,7 +627,7 @@ function exerciseHistory(e,before=31){
   const other=a.items.find(k=>k.id===e.id),x=log(a.d)
   if(!other)continue
   const rows=Array.from({length:other.n},(_,j)=>x[e.id+j]||{})
-  if(!rows.some(z=>z.ok)&&!x.coach?.[e.id]?.paused&&!['疼痛或不适','疲劳明显'].includes(x.feel))continue
+  if(!rows.some(z=>z.ok)&&!x.coach?.[e.id]?.paused&&!x.coach?.[e.id]?.fresh&&!x.coach?.[e.id]?.variant&&!['疼痛或不适','疲劳明显'].includes(x.feel))continue
   const c=configFor(a,other,x)
   const split=rows.some(z=>z.ok&&z.split)
   const invalid=split||c.paused||c.variant||['疼痛或不适','疲劳明显','偏累'].includes(x.feel)
@@ -594,63 +649,254 @@ function compareWork(h,g){
      (g.c.mode!=='up'||g.rows.every((z,j)=>!j||+z.kg>=+g.rows[j-1].kg))&&
      (g.c.mode!=='back'||g.rows.slice(1).every(z=>+z.kg<+g.rows[0].kg)))
 }
-function nextSession(e,before=31){
- const list=exerciseHistory(e,before),g=list.at(-1),h=list.at(-2)
- if(!g)return {text:'第一次记录。先找能完成次数下限、还留有目标余力的重量。'}
- const a=g.a
- if(g.c.paused||log(a.d).feel==='疼痛或不适')return {text:'上次标记了不适。先暂停这项训练，确认无痛再恢复，持续不适请专业评估。'}
- if(g.c.variant)return {text:'上次使用替代动作。换回原动作时重新试重，不沿用替代动作的重量。'}
- if(g.split&&!['偏累','疲劳明显'].includes(log(a.d).feel))return {text:'这次记录了组内短歇。下次先看第一段的控制和次数，追加次数不用于判断加重。'}
- if(g.invalid||a.cut)return {text:'先看恢复。保留 3–4 次余力，维持轻量或多休一天。'}
- if(isFree(e))return {text:e.id==='core'?'腰背贴垫时再逐渐伸远对侧手脚。能稳定控制后，每侧增加 1 次。':'顶端停稳后再加 1 次。动作全程稳定再考虑增加阻力。'}
- if(g.rows.some((z,j)=>{let q=rx(a,g.e,g.c.mode,j);return z.ok&&((hasValue(z.rir)&&+z.rir<q.rir)||(hasValue(z.rep)&&+z.rep<q.range[0]))}))return {text:'上次有组未到下限或余力不足。下次'+(isBody(e)?'多用一些辅助或减少负重。':'先减一档，稳住所有组再进阶。')}
- if(!g.complete)return {text:'需要每个正式组的重量、次数和余力，才判断能否加重。暂时保持。'}
- if(!compareWork(h,g))return {text:g.hit?'这次达到上限。下次在相同方案下再稳稳完成一次，先不加重。':'保持重量，在没有到上限的组尝试多做 1 次，仍留目标余力。'}
- if(isBody(e))return {text:g.maxkg<0?'连续两次达标。无痛时可试少一小档辅助，次数不够就调回。':'连续两次达标。先巩固全程与控制，能稳定完成再小幅增加负重。'}
- let n=g.maxkg+Number(g.c.step)
- if(g.maxkg<=0||n>g.maxkg*1.05+.0001||n>1000)return {text:'两次均达标，但一档的增幅较大。维持重量，优先找更小的配重。'}
- return {text:'连续两次同方案达标。恢复良好、器械相同时，可把'+(g.c.mode==='level'?'工作重量':'顶组')+'从 '+g.maxkg+' 试到 '+(+n.toFixed(3))+' kg，次数回到区间下限。',candidate:+n.toFixed(3)}
+// All load suggestions are derived from completed working sets of this exercise.
+// Log keys never contain recommended repetitions or automatically checked sets.
+const weighed=(z,e)=>z?.ok&&hasValue(z.kg)&&Math.abs(+z.kg)<=1000&&(isBody(e)||+z.kg>0)
+const validResult=(z,e)=>weighed(z,e)&&hasValue(z.rep)&&Number.isInteger(+z.rep)&&+z.rep>=1&&+z.rep<=300
+const hasRir=z=>hasValue(z.rir)&&Number.isInteger(+z.rir)&&+z.rir>=0&&+z.rir<=15
+const roundedLoad=n=>+n.toFixed(3)
+const tooTired=x=>['疲劳明显','偏累'].includes(x.feel)
+const hasPain=x=>x.feel==='疼痛或不适'
+const lowerBy=(kg,step)=>Number(kg)>step?roundedLoad(Number(kg)-step):''
+const stepFits=(kg,step)=>kg>0&&step>0&&step<=kg*.05+.00001&&kg+step<=1000
+function schemeLoads(a,e,c){
+ return Array.from({length:e.n},(_,i)=>plannedKg(a,e,c,i))
+}
+function earlierStep(a,e,x){
+ if(x.coach?.[e.id]?.step)return x.coach[e.id].step
+ if(!x.coach?.[e.id]?.fresh)for(let d=a.d-1;d>0;d--){
+  const cfg=log(d).coach?.[e.id]
+  if(cfg?.step&&!cfg.variant)return cfg.step
+  if(cfg?.fresh)break
+ }
+ return configFor(a,e,x).step
+}
+function enoughHistory(g){
+ return !!g&&!g.a.old&&!g.a.cut&&!g.invalid&&g.complete&&g.rows.every((z,j)=>validResult(z,g.e)&&hasRir(z)&&+z.rir>=+g.a.rir[0]&&+z.rep>=rx(g.a,g.e,g.c.mode,j).range[0])
+}
+function challenging(g){
+ return g.rows.some((z,j)=>z.ok&&!z.split&&(
+  (hasValue(z.rep)&&+z.rep<rx(g.a,g.e,g.c.mode,j).range[0])||
+  (hasRir(z)&&+z.rir<+g.a.rir[0])))
+}
+function follows(h,g){
+ if(!h||!g||log(g.a.d).coach?.[g.e.id]?.fresh)return false
+ return !days.some(a=>a.d>h.a.d&&a.d<g.a.d&&a.items.some(e=>e.id===g.e.id))
+}
+function steadySets(h,g){
+ return follows(h,g)&&enoughHistory(h)&&enoughHistory(g)&&h.c.mode==='level'&&g.c.mode==='level'&&
+ h.e.reps===g.e.reps&&h.e.n>=2&&g.e.n>=2&&
+ [h,g].every(v=>v.rows.every(z=>sameN(+z.kg,g.maxkg)))&&
+ g.rows.slice(0,Math.min(g.e.n,h.e.n)).every((z,j)=>+z.rep>=+h.rows[j].rep)
+}
+function workConfig(a,e,x=log(a.d)){
+ const given=x.coach?.[e.id]||{},c=configFor(a,e,x)
+ const hist=exerciseHistory(e,a.d),g=hist.at(-1),h=hist.at(-2)
+ const old=g?log(g.a.d):{}
+ const manual=c.base,body=isBody(e)
+ c.step=earlierStep(a,e,x)
+ c.manual=manual
+ c.last=g
+ c.fresh=!!given.fresh
+ c.goal=Array.from({length:e.n},(_,i)=>rx(a,e,c.mode,i).rep)
+ c.add=false
+ function result(code,title,why,kg=''){
+  c.code=code;c.tag=title;c.reason=why
+  c.base=hasValue(kg)?Number(kg):''
+  c.weights=body?Array(e.n).fill(c.base):schemeLoads(a,e,c)
+  if(isFree(e))c.weights=Array(e.n).fill('')
+  return c
+ }
+ if(c.paused||hasPain(x))return result('pain','暂停训练','已标记不适，暂停这项。确认无痛后再考虑恢复。')
+ if(c.variant)return result('variant','替代动作','动作已换，原动作的公斤数不适用。先轻量试做。')
+ if(isFree(e))return result('free','控制动作',e.id==='core'?'按每侧计次。腰背稳定，再试多做 1 次。':'先把脚跟抬稳再缓落。无痛时逐步多做 1 次。')
+ if(a.old)return result('archive','原版记录','保留原记录和当时的组数。')
+ if(tooTired(x))return result('ease','先看恢复','已经标记偏累，暂停加重和加组。休息充分仍觉得累就结束。')
+ if(g&&(g.c.paused||hasPain(old)))return result('painBefore','先确认无痛','上次标记了不适。暂停试重，恢复无痛后先轻量熟悉动作，持续不适请专业评估。')
+ if(a.cut)return result('cut','今天减量','保持轻松，至少留 3–4 次余力。减量日不推荐加重或加组。',manual)
+ if(manual||c.mode!=='level'){
+  if(given.follow&&manual)return result('repeat','已沿用方案','沿用已确认的配重。下一组以实际表现为准，不用追数字。',manual)
+  return result('custom','手动配重',manual?'已采用你设置的重量。先确认器械、档位和当天状态。':'在配重方案中设置能控制的顶组重量。',manual)
+ }
+ if(c.fresh)return result('fresh','重新试重','这次更换了器械或计重方式。重新从可控的轻重量开始，两次同条件达标后再试加重。')
+ if(!g)return result('first','首次试重','没有本动作的正式组记录。热身后选能做满次数下限、仍有目标余力的重量。')
+ if(g.c.variant)return result('variantBefore','重新试重','上次是替代动作。换回原动作后，先用轻重量试做。')
+ const usable=g.rows.filter(z=>validResult(z,e)&&!z.split)
+ const lowest=usable.length?Math.min(...usable.map(z=>+z.kg)):''
+ const bad=challenging(g)
+ if(bad&&!tooTired(old)&&!g.a.cut&&!g.split&&!body){
+  // A successful reduction already made in the gym should not be applied a second time.
+  const miss=g.rows.findLastIndex((z,i)=>z.ok&&((hasValue(z.rep)&&+z.rep<rx(g.a,g.e,g.c.mode,i).range[0])||(hasRir(z)&&+z.rir<+g.a.rir[0])))
+  const failed=g.rows[miss],later=g.rows.slice(miss+1)
+  if(weighed(failed,e)&&later.length&&later.every(z=>validResult(z,e)&&hasRir(z)&&+z.rir>=Math.max(+a.rir[0],+g.a.rir[0])&&+z.rep>=e.range[0]&&+z.kg<+failed.kg)){
+   const stable=Math.min(...later.map(z=>+z.kg))
+   return result('ease','沿用回调重量','上次已降一档或更多，后续组在 '+stable+' kg 达标。这次先从做稳的重量开始，不重复减重。',stable)
+  }
+ }
+ if(!usable.length){
+  if(g.split)return result('split','短歇记录','上次做了短歇。追加次数不用于判断加重，先确认常规组的可控重量。')
+  return result('missing','缺少实绩','上次缺少同组的重量和次数。先试重，做完填实际数字后点勾。')
+ }
+ if(g.a.cut||tooTired(old)||bad||+a.rir[0]>+g.a.rir[0]&&g.rows.some(z=>z.ok&&hasRir(z)&&+z.rir<+a.rir[0])&&a.p!==3){
+  const cut=g.a.cut&&!bad&&!tooTired(old),kg=cut?lowest:body?'':lowerBy(lowest,c.step)
+  const why=bad?'上次有组没到次数下限或余力不足。':tooTired(old)?'上次标记疲劳，先看恢复。':cut?'上次是减量日。':'本次要多留余力。'
+  return result('ease',cut?'先维持':'减轻试做',why+(cut?'先用上次轻重量试做。':body?'增加辅助或减少负重，按动作质量调整。':kg!==''?'先降一档，充分热身后再判断。':'先用更轻的阻力找回控制。')+'今天不加组。',kg)
+ }
+ if(a.p===3){
+  const resetIndex=Math.max(0,hist.findLastIndex(v=>log(v.a.d).coach?.[e.id]?.fresh))
+  const base=hist.slice(resetIndex).find(v=>!v.invalid&&!v.a.cut&&v.c.mode==='level'&&v.rows.some(z=>validResult(z,e)))
+  const ref=base?Math.min(lowest,...base.rows.filter(z=>validResult(z,e)).map(z=>+z.kg)):lowest
+  return result('retest','同条件复测','按'+(base?' D'+pad(base.a.d)+' 和最近一次中较轻的记录':'最近一次记录')+'复测次数与余力，不追极限或加组。',ref)
+ }
+ if(g.split||g.rows.some(z=>z.split))return result('split','短歇后维持','按上次常规组试做。短歇追加单独记录，今天先不加重或加组。',lowest)
+ const gap=days.some(v=>v.d>g.a.d&&v.d<a.d&&v.items.some(t=>t.id===e.id))
+ if(gap)return result('gap','间隔较长','中间有同动作训练日未记录。用上次轻档作参考，热身吃力就再减轻。',lowest)
+ if(g.a.old)return result('archive','旧版参考','以上次较轻的正式组作参考，先确认计重方式与器械一致。',lowest)
+ const added=e.n>e.baseN,scheduled=e.n>g.e.n
+ if(added||scheduled){
+  const change=added?'已手动加组。':'计划从 '+g.e.n+' 组增至 '+e.n+' 组。'
+  return result('volume',added?'今天已加组':'计划加组',change+'先保持重量适应新组数，不同时加重。'+(!g.complete?'上次记录不全，按试重调整。':''),lowest)
+ }
+ const consistent=usable.length===g.e.n&&usable.every(z=>sameN(+z.kg,lowest))
+ const hit=compareWork(h,g)&&follows(h,g)&&enoughHistory(g)&&enoughHistory(h)&&e.n===g.e.n&&e.reps===g.e.reps
+ if(g.c.mode!=='level'&&canVary(a,e)&&!given.levelOnly&&g.e.n===e.n&&enoughHistory(g)){
+  const prev={...g.c,base:g.maxkg},expected=schemeLoads(a,e,prev)
+  const same=expected.every((w,j)=>hasValue(w)&&sameN(+g.rows[j].kg,w))&&sameN(g.c.step,c.step)
+  if(same&&c.step<=g.maxkg*(g.c.mode==='up'?1/13:.10)){
+   const trial={mode:g.c.mode,base:g.maxkg,step:c.step}
+   const grow={...trial,base:roundedLoad(g.maxkg+c.step)},later=schemeLoads(a,e,grow)
+   const canGrow=hit&&stepFits(g.maxkg,c.step)&&later.every((v,j)=>v>=expected[j]&&v<=expected[j]*1.05+.0001)
+   const plan=canGrow?grow:trial
+   c.replay={...plan,weights:schemeLoads(a,e,plan),higher:canGrow}
+   return result('replay','可沿用上次','默认按较轻一组等重练。确认状态和保护条件后可沿用'+schemeLabels[plan.mode]+'。'+(canGrow?'连续两次都达标，可试高一档。':''),lowest)
+  }
+ }
+ if(!consistent||!g.complete||!g.rows.every(hasRir)){
+  const missing=usable.length!==g.e.n?'有组缺少重量、次数或勾选。':!consistent?'上次各组重量不同。':usable.every(z=>+z.rep>=e.range[1])?'次数已达上限，但上次没有填齐余力。':'上次没有填齐余力。'
+  return result('hold','先维持',missing+'按有记录的较轻重量开始，填写实际余力后再判断是否加重。',lowest)
+ }
+ if(body){
+  return result('body',hit?'可以进阶':'保持原阻力',hit?(lowest<0?'同方案两次达标，今天无痛可试减少一小档辅助。':'同方案两次达标，先保持全程稳定，再考虑小幅负重。')+'请按实际情况手动调节。':'沿用上次辅助或负重，充分休息。低于目标就增加辅助。',lowest)
+ }
+ if(hit&&stepFits(lowest,c.step)){
+  c.goal=c.goal.map((_,j)=>String(rx(a,e,c.mode,j).range[0]))
+  return result('raise','可试加重','D'+pad(h.a.d)+' 和 D'+pad(g.a.d)+' 同重量每组都到上限，余力达标。试加 '+c.step+' kg，从次数下限开始。',roundedLoad(lowest+c.step))
+ }
+ const stable=steadySets(h,g)
+ const otherExtra=a.items.some(t=>t.id!==e.id&&t.n>t.baseN)
+ const extraCandidate=e.id==='cable'||(['rear','row','incline','curl','tri'].includes(e.id)&&hit&&!stepFits(lowest,c.step))
+ const enoughRoom=e.n<e.limit&&!otherExtra&&e.n<=3&&!a.items.some(t=>log(a.d)[t.id+(t.n-1)]?.split)
+ if(stable&&extraCandidate&&enoughRoom&&g.e.n>=e.n&&g.rows.every(z=>+z.rir>=+a.rir[0])&&g.c.mode==='level'){
+  c.add=true
+  return result('add','可选加一组','两次同重达到次数下限，余力够且表现稳定。今天无痛可试第 '+(e.n+1)+' 组，保持重量，不做短歇追加。',lowest)
+ }
+ if(hit)return result('step','档位偏大','最小一档 '+c.step+' kg 超过当前重量的 5%。保持原重。有更小档位可在「配重方案」修改。',lowest)
+ const j=g.rows.findIndex(z=>+z.rep<e.range[1]&&+z.rir>=+a.rir[0]+1)
+ if(j>=0&&enoughHistory(g)&&g.e.n===e.n&&g.e.reps===e.reps){
+  c.goal=g.rows.map((z,k)=>String(Math.min(e.range[1],+z.rep+(j===k?1:0))))
+  return result('reps','先加次数','保留目标余力的前提下，第 '+(j+1)+' 组试着从 '+g.rows[j].rep+' 次做到 '+c.goal[j]+' 次。其余组保持。',lowest)
+ }
+ return result('hold','维持重量',g.hit?'这次已到上限。相同组数和重量再稳定达标一次，再判断是否加重。':'先把每组做稳，逐步接近次数上限。动作幅度和余力优先。',lowest)
 }
 
 
+function numberLine(e,c,values=c.weights){
+ if(!values||values.every(x=>!hasValue(x)))return ''
+ if(isBody(e))return kgText(values[0],e)+' · '+values.length+' 组'
+ return values.map(v=>hasValue(v)?v:'—').join(' / ')+' kg'
+}
+function nextSession(e,before=31){
+ const g=exerciseHistory(e,before).at(-1)
+ if(!g)return {text:'第一次记录。选能完成次数下限并留有目标余力的重量。'}
+ const a=days.find(w=>w.d>g.a.d&&w.items.some(t=>t.id===e.id))
+ if(!a){
+  let note=g.c.paused||hasPain(log(g.a.d))?'上次有不适。先暂停试重。':g.split?'本次有短歇追加。':tooTired(log(g.a.d))?'先看恢复。':''
+  return {text:note+'本期该动作已到最后一次。保留记录，下个周期先试重，再按同条件比较。'}
+ }
+ // A preview only uses completed history through the selected day.
+ const future=log(a.d)
+ const planned=future.done||anySets(future,a.items)
+ const target=planned?plan(a.d):a
+ const item=target.items.find(z=>z.id===e.id)
+ const c=workConfig(target,item,planned?{}:future)
+ const weight=numberLine(item,c)
+ const head='D'+pad(a.d)+' · '+item.n+' 组'
+ const replay=c.replay?' 可选'+schemeLabels[c.replay.mode]+' '+numberLine(item,c,c.replay.weights)+'。':''
+ const note=planned?'按当时记录估算。':''
+ return {text:head+(weight?'，'+weight:'')+'。'+note+c.reason+replay,candidate:c.code==='raise'?c.base:null,
+  d:a.d,tag:c.tag,line:weight,reason:note+c.reason+replay,code:c.code}
+}
 function nextSet(a,e,c,x=log(a.d)){
- let rows=Array.from({length:e.n},(_,j)=>x[e.id+j]||{})
- let j=rows.findIndex(z=>!z.ok)
- let lo=+a.rir[0],prior=rows.slice(0,j===-1?e.n:j)
- const urgent=c.paused||x.feel==='疼痛或不适'
- if(urgent)return {j,hold:true,stop:true,text:'已标记不适。暂停训练，不试重。若症状持续，先做专业评估。'}
- if(c.variant)return {j,hold:true,text:'正在记录替代动作。另选轻重量，按实际结果填写，在小结中写下器械与动作。'}
- const badIndex=prior.findLastIndex((z,i)=>hasValue(z.rir)&&+z.rir<lo||hasValue(z.rep)&&+z.rep<rx(a,e,c.mode,i).range[0])
- if(j===-1){
-  let next=nextSession(e,a.d+1)
-  return {j,text:next.text,hold:badIndex>=0}
+ if(!c.weights)c=workConfig(a,e,x)
+ const rows=Array.from({length:e.n},(_,i)=>x[e.id+i]||{})
+ const j=rows.findIndex(z=>!z.ok),prior=rows.slice(0,j<0?rows.length:j),lo=+a.rir[0]
+ const weights=c.weights.slice(),targets=c.goal.slice()
+ const actual=rows.map(z=>z.ok&&hasValue(z.kg)?+z.kg:null)
+ const answer=(text,kg='',hold=false,stop=false,freeze=false)=>{
+   if(j>=0){
+    if(freeze)for(let k=j;k<rows.length;k++){weights[k]=kg;targets[k]=rx(a,e,c.mode,k).rep}
+    weights[j]=kg
+   }
+   for(let k=0;k<rows.length;k++)if(rows[k].ok){
+     weights[k]=actual[k]??'';targets[k]=rows[k].rep||'—'
+   }
+   return {j,text,kg,hold,stop,weights,targets,actual,complete:rows.map(z=>!!z.ok)}
  }
- let q=rx(a,e,c.mode,j),kg=plannedKg(a,e,c,j)
- let label=e.each+q.rep+' 次，留 '+a.rir+' 次。'
- if(isFree(e))return {j,text:label+(e.id==='core'?'呼气伸远，腰离垫就缩小幅度。':'脚跟缓降，别弹跳。')}
- if(rows[j].split&&badIndex<0&&!['偏累','疲劳明显'].includes(x.feel))return {j,hold:true,text:'先完成首段，再按余力决定是否追加。记录同侧两段，左右做完才勾一次。'}
- if(prior.some(z=>z.split))return {j,hold:true,text:'已做短歇追加，下一组充分休息。保持或降低重量，动作不稳就结束这项。'}
- if(!j)return {j,kg,text:(kg!==''?'参考 '+kg+' kg，':'')+label+(c.mode==='back'?'顶组前先逐级热身。':large(e)?'先热身，最后一次也要能控制。':'先稳住动作。')}
- let z=prior[j-1],w=+z.kg,live=hasValue(z.kg)
- if(badIndex===j-1){
-   let down=live&&w>0&&w>c.step?+(w-c.step).toFixed(3):''
-   return {j,hold:true,kg:!isBody(e)?down:'',text:'上一组'+(hasValue(z.rir)&&+z.rir===0?'已到力竭':'次数或余力不足')+'。休足后'+(isBody(e)?'增加辅助或减负重':down!==''?'至少降一档，可先试 '+down+' kg':'降低阻力')+'，若动作仍走形就结束这项。'}
+ if(c.paused||hasPain(x))return answer('已标记不适。暂停训练，不试重。若症状持续，先做专业评估。','',true,true,true)
+ if(c.variant)return answer('正在记录替代动作。另选轻重量，按实际结果填写。','',true,false,true)
+ if(j===-1)return answer(nextSession(e,a.d+1).text,'',c.code==='ease')
+ if(c.code==='painBefore'||tooTired(x))return answer(c.reason,'',true,false,true)
+ const q=rx(a,e,c.mode,j),label=e.each+q.rep+' 次，留 '+a.rir+' 次。'
+ const missed=(z,i)=>!z.split&&(hasRir(z)&&+z.rir<lo||hasValue(z.rep)&&+z.rep<rx(a,e,c.mode,i).range[0])
+ const badIndex=prior.findLastIndex(missed)
+ const bad=badIndex>=0,previous=prior.at(-1)||{},known=weighed(previous,e)
+ const w=known?+previous.kg:'',body=isBody(e),expected=c.weights[j]
+ if(isFree(e))return answer(label+(e.id==='core'?'呼气伸远，腰离垫就缩小幅度。':'脚跟缓降，别弹跳。'))
+ if(j>1&&badIndex===j-1&&missed(prior[j-2],j-2))return answer('连续两组没有达到次数下限或余力要求，建议今天结束这项，先恢复。','',true,true,true)
+ if(bad&&badIndex===j-1){
+  let down=known&&!body?lowerBy(w,c.step):''
+  if(hasValue(down)&&hasValue(expected))down=Math.min(down,expected)
+  const why=hasRir(previous)&&+previous.rir===0?'已到力竭':'次数或余力不足'
+  return answer('上一组'+why+'。先休足，'+(body?'增加辅助或减负重':down!==''?'至少降一档，可试 '+down+' kg':'降低阻力，重新试重')+'。仍不稳就结束这项。',down,true,false,true)
  }
- if(badIndex>=0||['偏累','疲劳明显'].includes(x.feel))return {j,hold:true,text:'本次先取消加重。保持已减轻的阻力或结束这项，留足余力。'}
- if(!viable(z))return {j,hold:true,text:'上组数据不全，先不加重。'+label+'填齐重量、次数、余力可判断下一组。'}
- if(isBody(e))return {j,text:'保持'+kgText(w,e)+'，'+label+'低于下限时增加辅助。'}
- if(w<=0)return {j,hold:true,text:'按动作质量选重量，低于下限就减一档。'+label}
+ if(bad){
+  const fail=prior[badIndex]
+  const cap=weighed(fail,e)&&!body?lowerBy(+fail.kg,c.step):''
+  const kg=known&&hasValue(cap)?Math.min(w,cap,...(hasValue(expected)?[expected]:[])):''
+  return answer('本次不再加重。'+(kg!==''?'保持 '+kg+' kg，':'按较轻阻力试做，')+'仍没有目标余力就停。',kg,true,false,true)
+ }
+ if(rows[j].split){targets[j]='首段';return answer('先做首段，按余力决定是否追加。两侧都做完才勾一次。',known?w:expected,true)}
+ if(prior.some(z=>z.split))return answer('已经做了短歇追加。充分休息，动作不稳就结束这项。','',true,false,true)
+ if(rows.slice(j).some(z=>z.ok))return answer('有跳过的组。先核对实绩，再按实际需要补记，无需补练。','',true,false,true)
+ if(!j){
+  const lead=hasValue(expected)?kgText(expected,e)+' · '+e.each+targets[j]+' 次，留 '+a.rir+' 次。':label
+  let hint=c.code==='raise'?'热身轻松、无痛再试。':c.mode==='back'?'顶组前逐级热身。':large(e)?'先完成热身再试重。':'控制动作，别借力。'
+  if(!hasValue(expected)&&!['first','custom'].includes(c.code))hint=c.reason
+  return answer(lead+hint,expected,['ease','cut','gap'].includes(c.code))
+ }
+ if(!known)return answer('上组缺少有效重量，先不加重。'+label,'',true,false,true)
+ let safe=hasValue(expected)?Math.min(w,expected):w
+ if(!hasValue(previous.rep)||!hasRir(previous))return answer('上组记录不全，暂不加重。'+kgText(safe,e)+'，'+label+'补齐实绩可判断进阶。',safe,true,false,true)
+ if(body)return answer('保持'+kgText(safe,e)+'，'+label+'低于下限时增加辅助。',safe,false,false,true)
  if(c.mode==='back'&&j===1){
-  let down=+(w-Math.max(1,Math.round(.075*w/c.step))*c.step).toFixed(3)
-  return down>0?{j,kg:down,text:'顶组已完成。充分休息，降到约 '+down+' kg，'+label}:{j,hold:true,text:'降一小档完成回退组。'+label}
+  let down=roundedLoad(w-Math.max(1,Math.round(.075*w/c.step))*c.step)
+  if(hasValue(expected))down=Math.min(expected,down)
+  return down>0?answer('顶组已完成。充分休息，降到 '+down+' kg，'+label,down,false,false,true):answer('降一档完成回退组。','',true,false,true)
  }
  if(c.mode==='up'){
-  if(+z.rir<lo+1||+z.rep<rx(a,e,c.mode,j-1).range[1])return {j,kg:w,hold:true,text:'还没达到上组次数上限并多留 1 次余力。维持 '+w+' kg 或减轻，'+label}
-  let n=+(w+c.step).toFixed(3)
-  if(kg!==''&&kg>=n&&n<=w*1.10+.0001)return {j,kg:n,text:'上组有余力。动作稳定可试 '+n+' kg，'+label+'不要跨档。'}
-  return {j,kg:w,hold:true,text:'维持 '+w+' kg，'+label+'不超过参考重量，档位跨度过大就不加。'}
+  const next=roundedLoad(w+c.step)
+  if(+previous.rir<lo+1||+previous.rep<rx(a,e,c.mode,j-1).range[1]){
+   return answer('还没达到上组次数上限并多留 1 次余力。维持 '+safe+' kg 或减轻，'+label,safe,true,false,true)
+  }
+  if(hasValue(expected)&&next<=expected+.0001&&next<=w*1.10+.0001){
+    for(let k=j;k<weights.length;k++)weights[k]=Math.min(weights[k],roundedLoad(next+(k-j)*c.step))
+    return answer('上组有余力。动作稳定可试 '+next+' kg，'+label+'不跨档。',next)
+  }
+  return answer('维持 '+safe+' kg，'+label+'别超过参考重量。',safe,true,false,true)
  }
- return {j,kg:w,text:'维持 '+w+' kg，'+label+'若姿势开始变化就减一档。'}
+ const changed=hasValue(expected)&&!sameN(w,expected)
+ for(let k=j;k<weights.length;k++)weights[k]=safe
+ return answer((changed?'按实绩调整至 ':'维持 ')+safe+' kg，'+e.each+(changed?q.rep:targets[j])+' 次，留 '+a.rir+' 次。姿势走样就减轻。',safe,false,false,changed)
 }
 function warmups(a,e,c){
  if(isBody(e))return ['先用轻阻力下拉 8–10 次。','多辅助试做 4–5 次，再少辅助做 2–3 次。','保持轻松，不测试最多能做几次。']
@@ -679,6 +925,9 @@ function sanitizeCoach(x,m,a){
   let orig=x.coach[e.id]
   if(!orig||typeof orig!=='object')continue
   let v={paused:orig.paused===true,variant:orig.variant===true}
+  if(orig.fresh===true)v.fresh=true
+  if(orig.follow===true)v.follow=true
+  if(orig.levelOnly===true)v.levelOnly=true
   if(canVary(a,e)&&orig.ready===true&&Object.hasOwn(schemes,orig.mode)&&typeof orig.mode==='string'){v.ready=true;v.mode=orig.mode}
   if(anchorAllowed(e)){
     if(hasValue(orig.base)&&+orig.base>0&&+orig.base<=1000)v.base=+orig.base
@@ -764,7 +1013,9 @@ const sources=[
 ['高级训练方法综述 · 休息暂停法与传统组','https://pubmed.ncbi.nlm.nih.gov/41718208/'],
 ['上肢热身与运动表现 · 系统综述','https://pubmed.ncbi.nlm.nih.gov/25694615/'],
 ['泡沫轴、拉伸与其他热身 · 系统综述','https://pubmed.ncbi.nlm.nih.gov/38244921/'],
-['剑桥大学医院 · 肩胛控制及靠墙动作示例','https://www.cuh.nhs.uk/patient-information/scapula-position/']]
+['剑桥大学医院 · 肩胛控制及靠墙动作示例','https://www.cuh.nhs.uk/patient-information/scapula-position/'],
+['ACSM · 健康成人抗阻训练的进阶原则','https://pubmed.ncbi.nlm.nih.gov/19204579/'],
+['Plotkin 等 · 增加负荷与增加重复次数的比较','https://pubmed.ncbi.nlm.nih.gov/36199287/']]
 function series(s,k){return days.flatMap(({d})=>{let x=(s.bio[d]||{})[k];return x!=null&&x!==''?[[d,Number(x)]]:[]})}
 function weeks(s){return [0,1,2,3].map(i=>{let data=series(s,'weight').filter(([d])=>d>i*7&&d<=i*7+7);return {count:data.length,avg:data.length>=3?(data.reduce((a,b)=>a+b[1],0)/data.length).toFixed(2):''}})}
 function advice(s){
@@ -850,7 +1101,7 @@ if(!dlg.showModal){
  dlg.close=function(){dlg.removeAttribute('open');dlg.style.cssText='';dlg.onclose?.()}
 }
 
-const release='2.1.0'
+const release='2.2.0'
 let registration,updateReady=false
 function showOffline(t){offlineHint.textContent=t;if($('offStatus'))$('offStatus').textContent=t}
 function queryCache(){
@@ -1006,7 +1257,7 @@ function home(){
  <div class="tabbar">${days.filter(q=>q.r===a.r).map(q=>`<button class="${q.d===day?'on':''}" onclick="go(0,${q.d})"><b>${pad(q.d)}</b> ${q.short}</button>`).join('')}</div>
  ${a.total?prepBanner(a):''}<section class="card"><div class="spread head"><div class="row"><h2>${a.total?'动作清单':'恢复建议'}</h2>${a.total?`<span class="badge ${n?'good':''}">${n} / ${a.total} 组</span>`:''}</div>
  <button class="link" onclick="${a.total?'showBasis()':'help()'}">${ic('book',16)} ${a.total?'编排依据':'恢复说明'}</button></div>
- ${effortHead(a,x)}${a.total?liftList(a):restTasks.map(([t,c],i)=>'<div class="box"><h3>'+t+'</h3><p class="note">'+c+'</p></div>').join('')}
+ ${effortHead(a,x)}${daySuggestion(a)}${a.total?liftList(a):restTasks.map(([t,c],i)=>'<div class="box"><h3>'+t+'</h3><p class="note">'+c+'</p></div>').join('')}
  <button class="secondary full bottom" onclick="finish()">${ic(x.done?'tick':'edit',17)}${x.done?'查看或修改记录':a.total?'结束训练并记录':'记录恢复情况'}</button></section></div>
  <aside class="stack">${calendarCard()}${snapshot()}<section class="card tint"><h3 class="row">${ic('target')}本轮提示</h3><p class="note">${a.cut?'今天按减量组数完成即可，恢复不足可以多休一天。':coaching[a.p]}</p><button class="link bottom" onclick="go(3)">查看增肌方案 ${ic('arrow',16)}</button></section></aside></div>`
 }
@@ -1621,7 +1872,7 @@ function liftList(a){
   let done=numDone(e),c=configFor(a,e)
   return `<div class="liftrow ${done===e.n?'filled':''}">
    <button class="showclip" onclick="teach(${i})" aria-label="看${e.name}示范"><span>${ic('play',13)}</span>看示范</button>
-   <button class="openlift" onclick="enterMove(${i})"><span class="grow"><b>${e.name}</b><small>${c.paused?'已暂停':c.variant?'替代动作':e.muscle}</small></span>
+   <button class="openlift" onclick="enterMove(${i})"><span class="grow"><b>${e.name}</b><small>${c.paused?'已暂停':c.variant?'替代动作':e.muscle}</small>${inlineLoad(a,e,done)}</span>
    <span class="planspec"><b>${rxText(a,e)}</b><small>${done?'✓ '+done+' 组 · ':e.each?e.each+' · ':''}休 ${e.rest}s</small></span>${ic('right',15)}</button>
   </div>`
  }).join('')
@@ -1649,20 +1900,20 @@ const modeNotes={
  back:'热身后先做 1 组可控的 6–8 次，再降约 5–10% 做 3 组 8–10 次。按实际档位取整，组间照常休息。'
 }
 function configPanel(a,e,c){
- if(!anchorAllowed(e)||a.old||c.variant||c.paused)return ''
+ if(!anchorAllowed(e)||a.old||c.variant||c.paused||c.code==='painBefore')return ''
  const prev=exerciseHistory(e,a.d).at(-1)
  const locked=Array.from({length:e.n},(_,j)=>log(a.d)[e.id+j]).some(z=>z?.ok)
  const can=canVary(a,e)
  const option=`<div class="schemegrid">${Object.keys(schemes).map(m=>`<label><input type="radio" name="scheme" value="${m}" ${m===c.mode?'checked':''} ${locked?'disabled':''}><span>${schemeLabels[m]}</span></label>`).join('')}</div>`
- return `<details id="setupLoad" class="toolbox" ontoggle="if(this.open)previewLoad()"><summary><span>配重方案 <i>${schemeLabels[c.mode]}</i></span><strong>${c.base?c.base+' kg':'设重量'} ${ic('right',14)}</strong></summary>
+ return `<details id="setupLoad" class="toolbox" ontoggle="if(this.open)previewLoad()"><summary><span>配重方案 <i>${schemeLabels[c.mode]}</i></span><strong>${c.manual?c.manual+' kg':c.base?'自动 · '+c.step+' kg/档':'设重量'} ${ic('right',14)}</strong></summary>
  <form id="loadForm" oninput="previewLoad()" onsubmit="return applyLoad(event)">
  ${can?option:large(e)?`<p class="micro">${a.cut?'减量日保持轻松等重。':e.n>e.baseN?'已加组，本次保持等重。第 9–28 天用常规 4 组时，可选递增或顶组回退。':a.p===3?'复测按第一轮的动作和余力比较，避免测试极限。':'前 8 天递增热身、等重做 3 组。第 9–28 天恢复良好可选递增或顶组回退。'}</p>`:'<p class="micro">辅助动作以控制为先，同重量逐渐加次数，再小幅加重。</p>'}
  ${can&&locked?'<p class="micro">已经开始记录，本次组次结构固定。</p>':''}
  <p class="micro modeNote" id="modeNote"></p>
- <div class="loadcols"><label><span id="targetLabel">正式组重量</span> / kg<input type="number" inputmode="decimal" id="baseInput" step="any" min="0.125" max="1000" placeholder="选填" value="${esc(c.base)}"></label>
+ <div class="loadcols"><label><span id="targetLabel">正式组重量</span> / kg<input type="number" inputmode="decimal" id="baseInput" step="any" min="0.125" max="1000" placeholder="${c.base||'自动'}" value="${esc(c.manual)}"></label>
  <label>最小一档 / kg<input type="number" inputmode="decimal" id="stepInput" step="any" required min="0.125" max="50" value="${c.step}"></label></div>
  <div id="rxPreview"></div>
- <p class="micro">填今天能稳妥完成的重量，不能填极限。${loadUnit(e)}${large(e)?'一档按两侧合计。':''}</p>
+ <p class="micro">等重组留空可恢复自动建议。最小一档按器械填写，本动作下次沿用。不要填极限重量。${loadUnit(e)}${large(e)?'一档按两侧合计。':''}</p>
  ${can&&!locked?`<label id="readyLine" class="affirm" hidden><input type="checkbox" id="fit" ${c.ready?'checked':''}>前两轮动作稳定、今天无痛且恢复良好，已确认保护装置或有人保护。</label>`:''}
  <button class="dark full" type="submit">应用方案</button></form></details>`
 }
@@ -1673,6 +1924,11 @@ function readLoadForm(){
 function previewLoad(){
  if(!$('loadForm'))return
  const a=days[day-1],e=a.items[idx],c=readLoadForm()
+ if(c.mode==='level'&&!c.base){
+  const x=log(day)
+  const f=workConfig(a,e,{...x,coach:{...x.coach,[e.id]:{...x.coach?.[e.id],...c,levelOnly:true}}})
+  c.base=f.base
+ }
  if($('readyLine')){$('readyLine').hidden=c.mode==='level';$('fit').required=c.mode!=='level'}
  $('targetLabel').textContent=c.mode==='level'?'正式组重量':'最重一组'
  $('modeNote').textContent=modeNotes[c.mode]
@@ -1686,15 +1942,16 @@ function applyLoad(ev){
  ev.preventDefault()
  const a=days[day-1],e=a.items[idx],c=readLoadForm()
  if(c.mode!=='level'&&(!canVary(a,e)||!c.ready)){notify('请先确认恢复和保护条件');return false}
+ if(c.mode!=='level'&&!c.base){notify('请先填可控的顶组重量');return false}
  if(c.base&&c.step>c.base){notify('一档不应大于正式组重量');return false}
  if(c.mode!=='level'&&c.base&&c.step>c.base*(c.mode==='up'?1/13:.10)){notify('档位跨度太大，建议选等重或更细的配重');return false}
  const cfg=cur().coach??={}
- cfg[e.id]={...cfg[e.id],...c}
+ cfg[e.id]={...cfg[e.id],...c,follow:false,levelOnly:c.mode==='level'}
  const ok=save();render();exercise(idx);if(ok)notify('方案已更新，实际记录未改动')
  return false
 }
 function warmBlock(a,e,c){
- if(a.old||c.paused||c.variant)return ''
+ if(a.old||c.paused||c.variant||c.code==='painBefore')return ''
  const major=large(e)||e.id==='pull'||e.id==='leg'
  if(!major)return ''
  const steps=warmups(a,e,c)
@@ -1706,41 +1963,147 @@ function warmBlock(a,e,c){
 }
 
 
+function inlineLoad(a,e,done){
+ if(isFree(e)||a.old||log(a.d).done||done===e.n)return ''
+ const c=workConfig(a,e)
+ if(!c.last&&!c.manual)return ''
+ const m=nextSet(a,e,c)
+ if(m.j<0)return ''
+ const show=hasValue(m.kg)?(done?'第 '+(m.j+1)+' 组 ':'建议 ')+kgText(m.kg,e):c.tag
+ return `<small class="listkg">${show}</small>`
+}
+function daySuggestion(a){
+ if(!a.total||a.old||log(a.d).done)return ''
+ const i=a.items.findIndex(t=>!isFree(t)&&numDone(t)<t.n&&exerciseHistory(t,a.d).length)
+ if(i<0)return ''
+ const e=a.items[i],c=workConfig(a,e),m=nextSet(a,e,c)
+ const line=numberLine(e,c,m.weights.slice(m.j))
+ return `<button class="daycue" onclick="enterMove(${i})">
+ <span><small>${e.name} · ${m.j>0?'第 '+(m.j+1)+' 组起':c.tag}</small>
+ <b>${line||c.tag}</b></span><span>逐组建议 ${ic('right',16)}</span></button>`
+}
+function doseRail(a,e,c,m){
+ if(a.old||isFree(e)||c.variant||c.paused||m.j<0||(!c.last&&!c.manual&&!m.j))return ''
+ const cardInfo=c.last&&!c.fresh?'上次 D'+pad(c.last.a.d):'当前方案'
+ const source=c.last&&!c.fresh?c.last.rows.filter(z=>validResult(z,e)).map(z=>kgText(z.kg,e)+' × '+z.rep).join('　'):''
+ const logged=m.j>0
+ const bad=logged&&m.hold
+ let title=bad?'调整下一组':logged?'根据今天实绩':c.tag
+ let reason=bad?'已按前面完成的组调整。若疲劳影响动作，先停下。':logged?'已勾选的显示实绩。其余为建议，完成一组后会再调整。':c.reason
+ let canReplay=c.replay&&!log(a.d).done&&!anySets(log(a.d),[e])
+ const replay=canReplay?`<div class="replay"><b>沿用${schemeLabels[c.replay.mode]} · ${numberLine(e,c,c.replay.weights)}</b>
+ <p>仅在无痛、热身顺利，已设保护或有人保护时使用。</p><button onclick="adoptScheme()">已确认，沿用${schemeLabels[c.replay.mode]} ${ic('arrow',15)}</button></div>`:''
+ const info=`<details class="doserule"><summary>${cardInfo} · 怎么判断加重或加组？</summary>
+ ${source?'<p>上次完成　'+source+'</p>':''}
+ <p><b>加重量</b>　同一器械、同一配重和组数，连续两次所有组都到次数上限，仍留足余力，才试最小一档。本工具通常限制在 5% 内。</p>
+ <p><b>加组数</b>　计划多一组时先保持重量。绳索侧平举等辅助项连续两次做到次数下限、余力达标、同重表现稳定时，才考虑额外一组。同一项今天只选加组或加重。</p>
+ <p>浅色数字只作参考。换器械或改变计重方式，先重新试重。${anchorAllowed(e)?'最小一档为 '+c.step+' kg，可在配重方案里调整。':''}</p>
+ ${log(a.d).done||c.code==='painBefore'?'':'<button type="button" onclick="newEquipment()">'+(c.fresh?'恢复沿用原器械记录':'换了器械，重新试重')+'</button>'}
+ </details>`
+ const canAdd=c.add&&!m.hold&&!log(a.d).done&&!log(a.d)[e.id+(e.n-1)]?.split&&
+ !m.actual.some(v=>v!=null&&!sameN(v,c.base))
+ const rail=m.weights.some(hasValue)?`<div class="doserail" style="--sets:${e.n}">
+ ${m.weights.map((kg,j)=>{
+   let rep=m.targets[j]
+   const w=hasValue(kg)?isBody(e)?kg===0?'自重':(kg<0?'助 ':'负 ')+Math.abs(kg):kg:'—'
+   return `<div class="${m.complete[j]?'logged':m.j===j?'nextup':''}">
+     <small>${m.complete[j]?'✓ 已练':m.j===j?'第 '+(j+1)+' 组':(j+1)+' 组'}</small>
+     <b>${w}</b><span>${rep}${rep==='首段'?'':' 次'}</span></div>`
+ }).join('')}</div>`:''
+ return `<div class="dosecard ${bad||['painBefore','ease','cut'].includes(c.code)?'care':''}">
+ <div class="dosehead"><b>${title}</b><span>${cardInfo} ${rail?'· kg':''}${dumbbell(e)?' / 单只':''}</span></div>
+ ${rail}<p class="dosereason">${reason}</p>${replay}
+ ${canAdd?'<button onclick="adjustSet(1)" class="acceptset">'+ic('plus',15)+' 试加一组 · 今天保持重量</button>':''}
+ ${info}</div>`
+}
+function newEquipment(){
+ const a=days[day-1],e=a.items[idx],x=cur()
+ if(x.done||a.old)return
+ const cfg=(x.coach??={})[e.id]??={}
+ const fresh=!cfg.fresh
+ cfg.fresh=fresh
+ if(fresh&&!anySets(x,[e])){
+   delete cfg.base;delete cfg.mode;delete cfg.ready;delete cfg.follow;delete cfg.step
+ }
+ const ok=save();render();exercise(idx)
+ if(ok)notify(fresh?'从本次重新比较，实绩保留':'已恢复原器械的参考记录')
+}
+function adoptScheme(){
+ const a=days[day-1],e=a.items[idx],x=cur(),c=workConfig(a,e,x)
+ if(!c.replay||anySets(x,[e])||x.done||!canVary(a,e))return
+ const {mode,base,step}=c.replay
+ ;(x.coach??={})[e.id]={...x.coach[e.id],mode,base,step,follow:true,ready:true}
+ const ok=save();render();exercise(idx)
+ if(ok)notify('已沿用方案。建议不会记成实绩。')
+}
 function adviceHtml(a,e,c){
- let m=nextSet(a,e,c),last=m.j===-1
- let apply=!last&&!m.stop&&!isBody(e)&&m.kg>0&&!hasValue(log(a.d)[e.id+m.j]?.kg)
- let action=apply?'<button type="button" class="usekg" onclick="applyWeight()">填入 '+m.kg+' kg</button>':''
- return `<div class="advicebox ${m.hold?'amber':''}"><b>${m.stop?'暂停':last?'下次训练':'第 '+(m.j+1)+' 组'}</b><span>${m.text}${action}</span></div>`
+ const m=nextSet(a,e,c),last=m.j===-1
+ const apply=!last&&!m.stop&&hasValue(m.kg)&&!isFree(e)&&!hasValue(log(a.d)[e.id+m.j]?.kg)
+ const action=apply?`<button type="button" class="usekg" onclick="applyWeight()">填入 ${kgText(m.kg,e)} ${ic('arrow',14)}</button>`:''
+ const label=m.stop?'暂停':last?'下次训练':'第 '+(m.j+1)+' 组'
+ return doseRail(a,e,c,m)+reservePicker(a,e,c)+`<div class="advicebox ${m.hold?'amber':''}"><b>${label}</b><span>${m.text}${action}</span></div>`
 }
 function applyWeight(){
- const a=days[day-1],e=a.items[idx],m=nextSet(a,e,configFor(a,e))
- if(m.stop||m.j<0||!(m.kg>0)||isBody(e))return
+ const a=days[day-1],e=a.items[idx],m=nextSet(a,e,workConfig(a,e))
+ if(m.stop||m.j<0||!hasValue(m.kg)||isFree(e))return
  const row=$('set'+m.j),el=row.querySelector('[data-k=kg]')
  if(el.value||!el.validity.valid)return
- el.value=String(m.kg)
+ if(isBody(e)){
+  const btn=$('aux'+m.j)
+  btn.dataset.sign=m.kg<0?'-1':'1';btn.textContent=m.kg<0?'辅助':'负重'
+ }
+ el.value=String(Math.abs(m.kg))
  field(e.id+m.j,'kg',el)
  row.querySelector('[data-k=rep]').focus()
 }
 function renderAdvice(){
  if(!$('activeAdvice'))return
- let a=days[day-1],e=a.items[idx],c=configFor(a,e)
+ const a=days[day-1],e=a.items[idx],c=workConfig(a,e)
+ const opened=document.querySelector('.doserule')?.open
  $('activeAdvice').innerHTML=adviceHtml(a,e,c)
- let m=nextSet(a,e,c)
- document.querySelectorAll('input[data-k="kg"]').forEach((el,j)=>{
-   el.placeholder=weightPlaceholder(a,e,c,j,m)
- })
+ if(opened&&document.querySelector('.doserule'))document.querySelector('.doserule').open=true
+ const m=nextSet(a,e,c)
+ document.querySelectorAll('input[data-k="kg"]').forEach((el,j)=>{el.placeholder=weightPlaceholder(a,e,c,j,m)})
 }
 function weightPlaceholder(a,e,c,j,m){
- if(isFree(e)||isBody(e))return '0'
- if(j===m.j&&m.kg)return m.kg
- return (m.stop||m.hold&&m.j>=0&&j>=m.j?'':plannedKg(a,e,c,j))||'—'
+ if(isFree(e))return '0'
+ if(hasValue(m.weights[j]))return Math.abs(m.weights[j])
+ return isBody(e)?'0':'—'
+}
+function recapPreview(a){
+ if(!a.total)return ''
+ const entries=a.items.filter(e=>numDone(e)||configFor(a,e).paused)
+ if(!entries.length)return ''
+ return `<details class="summaryadvice" open><summary>下次怎么练</summary>${entries.map(e=>{
+  const r=nextSession(e,a.d+1)
+  return `<div class="reviewline"><div class="spread"><b>${e.name}${r.d?' · D'+pad(r.d):''}</b>${r.tag?'<small>'+r.tag+'</small>':''}</div>${r.line?'<strong class="recweights">'+r.line+'</strong>':''}<p>${r.reason||r.text}</p></div>`
+ }).join('')}</details>`
+}
+
+
+function reservePicker(a,e,c){
+ if(a.old||log(a.d).done||c.paused||c.variant||isFree(e)||hasPain(log(a.d)))return ''
+ const rows=Array.from({length:e.n},(_,j)=>log(a.d)[e.id+j])
+ const j=rows.findLastIndex(z=>validResult(z,e)&&!hasRir(z))
+ if(j<0)return ''
+ return `<div class="reserve"><div><b>第 ${j+1} 组还可以标准做几次？</b><span>选填</span></div>
+ <div class="reserveopts">${[0,1,2,3,4,5].map(n=>`<button type="button" onclick="setReserve(${j},${n})" aria-label="第${j+1}组余力${n}次">${n}</button>`).join('')}</div>
+ <p>0 代表力竭。更多次数可在余力栏填写，拿不准可留空。</p></div>`
+}
+function setReserve(j,n){
+ const a=days[day-1],e=a.items[idx],z=log(day)[e.id+j]
+ if(!z?.ok||hasRir(z)||!Number.isInteger(n)||n<0||n>5)return
+ const el=$('set'+j)?.querySelector('[data-k=rir]')
+ if(!el||el.value||!el.validity.valid)return
+ el.value=String(n);field(e.id+j,'rir',el)
+ if(!protect&&!memoryOnly)notify('第 '+(j+1)+' 组 · 已记余力 '+n+' 次')
 }
 function setRow(a,e,c,j,m){
  const key=e.id+j,z=log(a.d)[key]||{},q=rx(a,e,c.mode,j)
- const aux=isBody(e),assist=hasValue(z.kg)?+z.kg<0:aux&&((j&&+log(a.d)[e.id+(j-1)]?.kg<0)||e.id==='dip')
+ const aux=isBody(e),assist=hasValue(z.kg)?+z.kg<0:aux&&(hasValue(m.weights[j])?m.weights[j]<0:((j&&+log(a.d)[e.id+(j-1)]?.kg<0)||e.id==='dip'))
  const inputs=['kg','rep','rir'].map((k,l)=>{
    const val=aux&&!l&&hasValue(z.kg)?Math.abs(+z.kg):z[k]
-   const ph=[weightPlaceholder(a,e,c,j,m),q.rep,a.rir][l]
+   const ph=[weightPlaceholder(a,e,c,j,m),z.split?'首段':m.targets[j]||q.rep,a.rir][l]
    return `<input type="number" aria-label="第${j+1}组${['重量','次数','余力'][l]}" inputmode="${l?'numeric':'decimal'}" step="${l?1:'any'}" min="${l===1?1:0}" max="${l===1?300:l?15:1000}" placeholder="${ph}" value="${esc(val)}" data-k="${k}" data-j="${j}" oninput="field('${key}','${k}',this)">`
  }).join('')
  let label=aux?`<button class="auxsw" type="button" id="aux${j}" data-sign="${assist?-1:1}" onclick="flipLoad(${j})" aria-label="第${j+1}组切换辅助或负重">${assist?'辅助':'负重'}</button>`:c.mode!=='level'?'<small>'+q.role+'</small>':''
@@ -1780,12 +2143,15 @@ function check(j){
    let rect=target.getBoundingClientRect(),bounds=p.getBoundingClientRect()
    if(rect.bottom>bounds.bottom-4)p.scrollTop+=rect.bottom-bounds.bottom+12
    if(rect.top<bounds.top+61)p.scrollTop-=bounds.top+68-rect.top
+     const hint=p.querySelector('.advicebox')?.getBoundingClientRect()
+     const cell=target.getBoundingClientRect()
+     if(hint&&hint.top<bounds.top+61&&cell.bottom-hint.top<bounds.height-84)p.scrollTop-=bounds.top+69-hint.top
  })
 }
 function exercise(i){
  let a=days[day-1],e=a.items[i];if(!e){finish();return}
  idx=i
- let data=log(day),c=configFor(a,e),past=exerciseHistory(e,day),g=past.at(-1),m=nextSet(a,e,c,data)
+ let data=log(day),c=workConfig(a,e),past=exerciseHistory(e,day),g=past.at(-1),m=nextSet(a,e,c,data)
  let previous=g?g.rows.filter(z=>z.ok&&hasValue(z.rep)).map(z=>(hasValue(z.kg)?kgText(z.kg,e)+' × ':'')+z.rep+' 次'+splitText(z)+(hasValue(z.rir)?' / 留 '+z.rir:'')).join('　'):''
  let desc=q=>q.mode==='back'?'1 × 6–8 + 3 × 8–10':q.mode==='up'?'12 → 10 → 9 → 8':e.each+e.reps+' 次'
  const hasScheme=canVary(a,e)
@@ -1794,7 +2160,7 @@ function exercise(i){
  <div class="worktitle"><div><b>${e.n} 组 · ${desc(c)}</b><small>${e.muscle}　·　休 ${e.rest} 秒</small></div><span class="badge good">留 ${a.rir} 次</span></div>
  <button class="quickform" onclick="teach(${i})">${ic('play',12)} ${lessons[e.id][8]} ${ic('right',13)}</button>
  ${moveWhy(e.id)}${configPanel(a,e,c)}${warmBlock(a,e,c)}
- ${g?`<details class="toolbox previous"><summary>上次 · D${pad(g.a.d)}<strong>${g.c.variant?'替代动作':g.c.paused?'已暂停':g.rows.filter(z=>z.ok).length+' 组'} ${ic('right',14)}</strong></summary><div class="micro"><p>${previous||'没有可比较的重量和次数。'}</p><p>${nextSession(e,day).text}</p></div></details>`:''}
+ ${g&&(a.old||m.j===-1||isFree(e))?`<details class="toolbox previous><summary>上次 · D${pad(g.a.d)}<strong>${g.c.variant?'替代动作':g.c.paused?'已暂停':g.rows.filter(z=>z.ok).length+' 组'} ${ic('right',14)}</strong></summary><div class="micro"><p>${previous||'没有可比较的重量和次数。'}</p></div></details>`:''}
  <div id="activeAdvice" aria-live="polite">${adviceHtml(a,e,c)}</div>
  <div class="setbox ${aux?'assisted':''}">
  <div class="reps repcap"><span>组</span><span>重量 kg</span><span>次数</span><span>余力</span><span>完成</span></div>
@@ -1837,7 +2203,7 @@ function workText(g){
  return (hasValue(z.kg)?kgText(z.kg,g.e)+' × ':'')+z.rep+' 次'+splitText(z)+(hasValue(z.rir)?' · 留 '+z.rir:'')
 }
 function progressCompare(h,g){
- if(!h||!g||h.c.mode!==g.c.mode||h.c.variant||g.c.variant||h.invalid||g.invalid)return ''
+ if(!h||!g||log(g.a.d).coach?.[g.e.id]?.fresh||h.c.mode!==g.c.mode||h.c.variant||g.c.variant||h.invalid||g.invalid)return ''
  let same=[]
  for(let j=0;j<Math.min(g.e.n,h.e.n);j++){
   const z=g.rows[j],y=h.rows[j]
@@ -1863,12 +2229,7 @@ function strengthCard(){
  }).join('')
  return `<section class="card strength"><div class="spread head"><h2>力量进展</h2><span class="badge good">逐组分析</span></div><p class="micro">显示最近一次有次数记录的最重完成组。展开看加重建议。只有器械、动作幅度和余力相近才适合比较。</p>${html}</section>`
 }
-function sessionNotes(a){
- if(!a.total)return ''
- let entries=a.items.filter(e=>numDone(e)||configFor(a,e).paused)
- if(!entries.length)return ''
- return `<details class="summaryadvice" open><summary>下次怎么练</summary>${entries.map(e=>`<div class="reviewline"><b>${e.name}</b><p>${nextSession(e,a.d+1).text}</p></div>`).join('')}</details>`
-}
+function sessionNotes(a){return recapPreview(a)}
 function trainingGuide(){
  return `<div class="spread title"><h1>增肌指南</h1><button class="secondary" onclick="printGuide()">打印指南</button></div>
  <div class="grid"><div class="stack">
@@ -1876,7 +2237,10 @@ function trainingGuide(){
  ${basisBanner()}${roadMap()}<section class="card prose"><h2 class="head">增肌与恢复</h2>
  ${guide.map(([i,t,ps])=>`<details ${i==='04'?'open':''}><summary><span class="mini">${i}</span>${t}</summary>${ps.map(x=>'<p>'+x+'</p>').join('')}</details>`).join('')}
  <details><summary>研究与参考资料</summary><p>以下研究支持训练的一般原则。具体组数、回退比例和加重条件是本工具采用的保守安排，需按当天表现调整。动作页另附各动作的演示链接。</p>${sources.map(([t,url],i)=>'<a target="_blank" rel="noopener noreferrer" href="'+url+'">['+(i+1)+'] '+t+' ↗</a>').join('')}</details></section></div>
- <div class="stack"><section class="card tint"><h2>先练宽，再练厚</h2><p class="note bottom">侧平举练中束，反向飞鸟补后束。引体与下拉优先，划船补中背。背日加二头、胸日加三头，隔轮加腿。</p></section>
+ <div class="stack"><section class="card"><h2>逐组建议怎么用</h2><p class="note bottom">做完一组，填重量、次数和余力，再点勾。没有余力记录时可以参考重量，程序不据此加重。下次按同一动作的已完成记录计算，切换器械时在建议卡里选择重新试重。</p>
+ <p class="note bottom">建议重量是试做起点，点「填入」只写当前组的重量。先热身，确认无痛和动作稳定。上一组没到次数下限或余力不足时，先延长休息，再试轻一档。</p>
+ <p class="note bottom">建议加组与建议加重分开。若本轮主项从 3 组改到 4 组，先适应组数。主动加组只在当天有效，训练小结会预告下次安排。</p>
+ <p class="note bottom">递增与顶组回退仅用于符合条件的推肩及卧推。先确认本次的保护条件，再沿用旧方案。规则是本工具的保守选择，不能替你判断疼痛和动作质量。[19][20]</p></section><section class="card tint"><h2>先练宽，再练厚</h2><p class="note bottom">侧平举练中束，反向飞鸟补后束。引体与下拉优先，划船补中背。背日加二头、胸日加三头，隔轮加腿。</p></section>
  <section class="card"><h2>加重前的三个条件</h2><div class="reviewline"><b>01　动作可控</b><p>关节无痛，动作幅度没有缩短，最后一次也不借力。</p></div><div class="reviewline"><b>02　全部达标</b><p>连续两次、相同方案和配重，每个正式组都达到次数上限，仍有目标余力。</p></div><div class="reviewline"><b>03　小幅试重</b><p>下一次试最小一档，通常控制在 5% 以内。档位太大先维持。若次数不足或余力过低，降回原重量。</p></div>
  <button class="dark full bottom" onclick="go(0,today())">回到训练 ${ic('arrow')}</button></section>
  <section class="card"><h2>饮食与休息</h2><p class="note bottom">${foodHint()}<br>主项组间休息约 3 分钟，必要时延长。到点仍喘或不稳时继续休息。</p></section></div></div>`
@@ -1975,7 +2339,7 @@ function prepList(a,kind){
  return keys.map(key=>{
    let def=prepMoves[key],steps
    if(!def){
-     const e=a.items.find(e=>e.id===key),c=configFor(a,e)
+     const e=a.items.find(e=>e.id===key),c=workConfig(a,e)
      steps=warmups(a,e,c)
      const body=key==='leg'?'先用最低可控阻力测试座位和膝盖轨迹，骨盆贴垫。':key==='bench'?'先设安全杆或请人保护，再用空杆或更轻的替代器械试动作。':'推肩凳接近直立，空杆试行程和回钩，安全挡在舒适最低点稍下方。'
      def=[e.name+'递增热身','轻松试重 · 2–3 组',body,'不练到疲劳。动作稳定、无痛且呼吸恢复后才开始正式组。',0,key]
