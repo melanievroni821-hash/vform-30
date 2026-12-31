@@ -2,7 +2,7 @@
 // Keep private localStorage separate. Never intercept unrelated URLs or range requests.
 const root=self.registration.scope
 const prefix='vform30-'+new URL(root).pathname+'-'
-const release='3.0.2',version=prefix+release
+const release='3.0.3',version=prefix+release
 const resources=["index.html","covers.webp","app.webmanifest","icon-180.png","icon-192.png","icon-512.png"].map(n=>new URL(n,root).href)
 const [documentURL,...optional]=resources
 const waiting=new Map()
@@ -54,7 +54,7 @@ self.addEventListener('activate',ev=>ev.waitUntil((async()=>{
  if(previous.length){
   const cache=await caches.open(version)
   for(const name of previous){
-   if(!['2.3.1','3.0.0','3.0.1'].includes(name.slice(prefix.length)))continue
+   if(!['2.3.1','3.0.0','3.0.1','3.0.2'].includes(name.slice(prefix.length)))continue
    try{
     const src=await caches.open(name)
     for(const url of optional)if(!await cache.match(url)){

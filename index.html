@@ -796,7 +796,7 @@ button .miniClip i{top:14px;left:17px;width:21px;height:21px}
 
 
 
-</style></head><body><header><div class="wrap bar"><button class="brand" onclick="go(0,today())" aria-label="返回今日"><svg viewBox="0 0 40 38"><rect x="0" y="0" width="40" height="38" rx="11" fill="#181c19"/><path d="M5 9h8l5 13L27 9h8L20 30h-5Z" fill="#ccfa50"/><path d="M17 9h6l-4 6Z" fill="#ccfa50"/></svg>VFORM<span class="edition">3.0.2</span></button><nav id="nav"></nav><div class="row"><button id="storeHint" onclick="transfer()">本机记录</button><button class="backup" onclick="transfer()">备份</button><button class="round" id="gear" onclick="settings()" aria-label="计划设置"></button></div></div></header><div id="warn" class="warn"></div><main class="wrap"><div id="app"></div><footer><button class="libFoot" onclick="mediaMenu()">演示来源与缓存</button><br>VFORM 3.0.2　/　本机保存　·　<span id="offlineHint">检查离线状态…</span></footer></main><dialog id="dlg"><div id="panel"></div><div id="clock"></div></dialog><div id="toast" class="toast" role="status"></div><input hidden type="file" accept=".json" id="upload"><script>
+</style></head><body><header><div class="wrap bar"><button class="brand" onclick="go(0,today())" aria-label="返回今日"><svg viewBox="0 0 40 38"><rect x="0" y="0" width="40" height="38" rx="11" fill="#181c19"/><path d="M5 9h8l5 13L27 9h8L20 30h-5Z" fill="#ccfa50"/><path d="M17 9h6l-4 6Z" fill="#ccfa50"/></svg>VFORM<span class="edition">3.0.3</span></button><nav id="nav"></nav><div class="row"><button id="storeHint" onclick="transfer()">本机记录</button><button class="backup" onclick="transfer()">备份</button><button class="round" id="gear" onclick="settings()" aria-label="计划设置"></button></div></div></header><div id="warn" class="warn"></div><main class="wrap"><div id="app"></div><footer><button class="libFoot" onclick="mediaMenu()">演示来源与缓存</button><br>VFORM 3.0.3　/　本机保存　·　<span id="offlineHint">检查离线状态…</span></footer></main><dialog id="dlg"><div id="panel"></div><div id="clock"></div></dialog><div id="toast" class="toast" role="status"></div><input hidden type="file" accept=".json" id="upload"><script>
 const DB={
 press:['史密斯推肩','三角肌前束、中束','8–12',120,'靠背接近直立，调好安全限位。双脚踩稳，肋骨收好，前臂接近竖直。在肩部舒服的范围内下放，再向上推，避免用腰顶起。','坐姿器械推肩','press'],
 side:['哑铃侧平举','三角肌中束','12–18',75,'微微前倾，肘微屈并保持角度。双臂在身体稍前方展开，肘带着手到接近肩高，缓慢回落。耸肩或甩起来就减重。','侧平举机','side'],
@@ -1592,7 +1592,7 @@ if(!dlg.showModal){
  dlg.close=function(){dlg.removeAttribute('open');dlg.style.cssText='';dlg.onclose?.()}
 }
 
-const release='3.0.2'
+const release='3.0.3'
 let registration,updateReady=false
 function showOffline(t){offlineHint.textContent=t;if($('offStatus'))$('offStatus').textContent=t}
 function queryCache(){
@@ -3833,7 +3833,7 @@ function softClock(r,cv,duration,rate,draw){
   const update=()=>{
    if(activeFilm!==r)return
    const t=now()
-   draw(t)
+   if(draw(t)===false){base=t;running=false}
    if(t>=duration){base=duration;running=false}
    showLong(r)
    if(running)r.raf=requestAnimationFrame(update)
@@ -3896,9 +3896,10 @@ async function movieFrames(r){
   item.job=openSheet(k).then(im=>{
    item.image=im
    if(r===activeFilm&&pending===n){
-    pending=-1;$('longStatus').hidden=true
+    const resume=restart
+    pending=-1;restart=false;$('longStatus').hidden=true
     draw(r.stack.currentTime)
-    if(restart){restart=false;r.stack.play()}
+    if(resume&&r.stack.currentTime<100)r.stack.play()
    }
   }).catch(()=>{sheets.delete(n);if(pending===n&&r===activeFilm)failMovie(r)})
   sheets.set(n,item);return item
@@ -3910,25 +3911,21 @@ async function movieFrames(r){
   const item=page(n)
   if(!item.image){
    if(pending!==n){
-    r.sheet='~film'+n;pending=n;restart=!r.stack.paused||restart
+    r.sheet='~film'+n;pending=n
     $('longStatus').hidden=false
     $('longStatus').textContent='正在加载本段…'
-    if(!r.stack.paused)r.stack.pause()
    }
-   return
+   if(!r.stack.paused)restart=true
+   return false
   }
-  pending=-1;$('longStatus').hidden=true
+  pending=-1;restart=false;$('longStatus').hidden=true
   step=n*25+k
   paintSheet(cv,item.image,frameSet['film'+n],k)
   if(k>=6&&n<19)page(n+1)
   for(let id of sheets.keys())if(Math.abs(id-n)>1)sheets.delete(id)
  }
  r.stack=softClock(r,cv,100,1,draw)
- const first=Math.min(19,Math.floor(r.from/5))
- r.sheet='~film'+first
- await page(first).job
- if(r!==activeFilm)return
- if(!sheets.get(first)?.image){failMovie(r);return}
+ // The same buffering guard handles first load, seeking and chapter jumps.
  r.stack.currentTime=r.from
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches||r.from)r.stack.play()
 }
@@ -4071,7 +4068,7 @@ async function storedMedia(){
 }
 function filmProgress(f,received){
  const total=clipBytes(f)
- const n=Math.min(99,Math.floor(received/total*100))
+ const n=Math.min(99,Math.max(1,Math.floor(received/total*100)))
  if(cacheBatch?.current===f&&cacheBatch.pct!==n){
   cacheBatch.pct=n
   showPackLabels()
