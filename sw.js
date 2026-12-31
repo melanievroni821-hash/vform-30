@@ -1,11 +1,16 @@
-// Only public static assets in this application's directory are cached.
+// Only the public application shell is cached. Logs remain in localStorage.
 const root=self.registration.scope
 const prefix='vform30-'+new URL(root).pathname+'-'
-const version=prefix+'001'
+const release='2.0.0',version=prefix+release
 const resources=['index.html','athlete.jpg','app.webmanifest','icon-180.png','icon-192.png','icon-512.png'].map(n=>new URL(n,root).href)
 self.addEventListener('install',event=>event.waitUntil((async()=>{
- let cache=await caches.open(version)
- await cache.addAll(resources.map(u=>new Request(u,{cache:'reload'})))
+ const cache=await caches.open(version)
+ await Promise.all(resources.map(async url=>{
+   const res=await fetch(url+'?v='+release,{cache:'reload',credentials:'same-origin'})
+   if(!res.ok||res.redirected)throw Error('Unable to cache the requested asset')
+   if(url===resources[0]&&!(await res.clone().text()).includes("const release='"+release+"'"))throw Error('Waiting for matching HTML')
+   await cache.put(url,res)
+ }))
  await self.skipWaiting()
 })()))
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
@@ -13,6 +18,9 @@ self.addEventListener('activate',event=>event.waitUntil((async()=>{
  await Promise.all(names.filter(n=>n.startsWith(prefix)&&n!==version).map(n=>caches.delete(n)))
  await self.clients.claim()
 })()))
+self.addEventListener('message',event=>{
+ if(event.data==='vf30-version'&&event.source)event.source.postMessage({app:'vf30',version:release})
+})
 self.addEventListener('fetch',event=>{
  const req=event.request
  if(req.method!=='GET')return
